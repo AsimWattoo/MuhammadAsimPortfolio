@@ -2,32 +2,31 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-interface HeroSectionProps {
-  projectCount: number;
-}
-
-export function HeroSection({ projectCount }: HeroSectionProps) {
+export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      gsap.from(".hero-reveal", {
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".hero-reveal", {
+          y: 18,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
 
-      gsap.from(".hero-card", {
-        scale: 0.96,
-        opacity: 0,
-        duration: 0.85,
-        delay: 0.2,
-        ease: "power3.out",
+        gsap.from(".hero-portrait", {
+          scale: 0.98,
+          opacity: 0,
+          duration: 0.85,
+          delay: 0.15,
+          ease: "power2.out",
+        });
       });
     },
     { scope: heroRef }
@@ -35,127 +34,122 @@ export function HeroSection({ projectCount }: HeroSectionProps) {
 
   return (
     <section
+      id="intro"
       ref={heroRef}
-      className="relative overflow-hidden border-b border-[rgba(244,243,238,0.08)] bg-architectural-grid pt-28 pb-20 lg:pt-36 lg:pb-28"
+      className="border-b border-[#E5E0D8] pt-32 pb-20 lg:pt-40 lg:pb-28"
     >
-      {/* Ambient radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full bg-[#C8FF2E]/[0.06] blur-[140px]"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Column */}
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Narrative Column */}
           <div className="lg:col-span-7">
-            <h1 className="hero-reveal font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F4F3EE] sm:text-6xl xl:text-7xl">
-              Applied{" "}
-              <span className="text-[#C8FF2E]">AI Engineer</span>{" "}
-              Shipping Production Systems.
-            </h1>
-
-            <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-[#9A9891] sm:text-lg">
-              I&apos;m <span className="font-semibold text-[#F4F3EE]">Muhammad Asim</span>,
-              an Applied AI Engineer with 4+ years of experience in Full-Stack
-              Development, Python, RAG, and Multi-Agent Orchestration. I turn
-              research-grade LLM prototypes into scalable, cloud-deployed
-              products on AWS and Azure.
+            <p className="hero-reveal font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
+              01 — Introduction
             </p>
 
-            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5">
+            <h1 className="hero-reveal mt-4 font-display text-4xl font-medium leading-[1.12] tracking-tight text-[#18181B] sm:text-5xl lg:text-[3.4rem]">
+              Applied AI Engineer{" "}
+              <span className="italic text-[#1E4D40]">
+                bridging research prototypes
+              </span>{" "}
+              and reliable production systems.
+            </h1>
+
+            <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-[#52525B] sm:text-lg">
+              I&apos;m{" "}
+              <span className="font-semibold text-[#18181B]">
+                Muhammad Asim
+              </span>
+              . Over the past 4+ years, I&apos;ve helped engineering teams and
+              growing businesses design, build, and scale RAG pipelines,
+              multi-agent workflows, voice AI receptionists, and full-stack
+              cloud applications on AWS and Azure.
+            </p>
+
+            {/* Primary Hiring Actions */}
+            <div className="hero-reveal mt-9 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#experience"
+                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#1E4D40] px-6 py-3 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
+              >
+                Start the Walkthrough
+                <ArrowDown className="h-4 w-4" />
+              </a>
+
               <a
                 href="/Muhammad-Asim-AI-Engineer-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C8FF2E] px-6 py-3.5 text-sm font-semibold text-[#070709] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-5 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
               >
                 <FileText className="h-4 w-4" />
-                Download Resume (PDF)
+                Read Resume (PDF)
               </a>
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,243,238,0.16)] bg-[#0E0F13] px-5 py-3.5 text-sm font-medium text-[#F4F3EE] transition-colors hover:border-[#C8FF2E]/50 hover:text-[#C8FF2E]"
-              >
-                Explore {projectCount} Projects
-                <ArrowDownRight className="h-4 w-4" />
-              </a>
+
               <a
                 href="https://www.linkedin.com/in/muhammad-asim-wattoo/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,243,238,0.12)] bg-[#0E0F13] px-5 py-3.5 text-sm font-medium text-[#9A9891] transition-colors hover:border-[#C8FF2E]/50 hover:text-[#F4F3EE]"
+                className="inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-xl px-3 py-3 text-sm font-medium text-[#52525B] transition-colors duration-200 hover:text-[#1E4D40]"
               >
                 LinkedIn
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
 
-            {/* Telemetry Strip */}
-            <div className="hero-reveal mt-12 grid grid-cols-3 gap-4 border-t border-[rgba(244,243,238,0.1)] pt-8">
+            {/* Quiet Key Facts */}
+            <div className="hero-reveal mt-12 grid grid-cols-3 gap-6 border-t border-[#E5E0D8] pt-8">
               <div>
-                <p className="font-display text-2xl font-bold text-[#F4F3EE] sm:text-3xl">
-                  4+ Yrs
+                <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
+                  4+ Years
                 </p>
-                <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#9A9891]">
-                  AI &amp; Full-Stack Exp
+                <p className="mt-1 text-xs text-[#52525B]">
+                  AI &amp; Full-Stack Delivery
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#C8FF2E] sm:text-3xl">
+                <p className="font-display text-2xl font-semibold text-[#1E4D40] sm:text-3xl">
                   $400K+
                 </p>
-                <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#9A9891]">
-                  13K+ Orders Scaled
+                <p className="mt-1 text-xs text-[#52525B]">
+                  13K+ Orders on AWS
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#F4F3EE] sm:text-3xl">
-                  ~2h → 5m
+                <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
+                  96% Faster
                 </p>
-                <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#9A9891]">
-                  LLM Cost &amp; Speedup
+                <p className="mt-1 text-xs text-[#52525B]">
+                  ~2h → &lt;5m Report Pipelines
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Profile Card */}
+          {/* Right Portrait Card */}
           <div className="lg:col-span-5">
-            <div className="hero-card relative rounded-2xl border border-[rgba(244,243,238,0.12)] bg-[#0E0F13] p-5 shadow-2xl">
-              <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl border border-[rgba(244,243,238,0.08)] bg-[#14161C]">
+            <div className="hero-portrait rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#F2EFE9]">
                 <Image
                   src="/assets/images/muhammad-asim.jpeg"
-                  alt="Muhammad Asim — AI Engineer & Principal AI Systems Architect"
+                  alt="Portrait of Muhammad Asim, Applied AI Engineer"
                   fill
                   priority
                   className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 420px"
+                  sizes="(max-width: 1024px) 100vw, 440px"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/70 to-transparent p-5">
-                  <p className="font-display text-xl font-bold text-[#F4F3EE]">
+              </div>
+              <div className="mt-4 flex items-center justify-between px-2 pb-1">
+                <div>
+                  <p className="font-display text-lg font-semibold text-[#18181B]">
                     Muhammad Asim
                   </p>
-                  <p className="font-mono-tech text-xs text-[#C8FF2E]">
-                    Applied AI Engineer • B.S. Software Engineering
+                  <p className="text-xs text-[#52525B]">
+                    B.S. Software Engineering • COMSATS
                   </p>
                 </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {[
-                  "RAG & LangGraph",
-                  "AI Agents",
-                  "Python & FastAPI",
-                  "Next.js & TypeScript",
-                  "AWS & Kubernetes",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-[rgba(244,243,238,0.1)] bg-[#14161C] px-2.5 py-1 font-mono-tech text-[11px] text-[#9A9891]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                <span className="rounded-lg bg-[#E7F0ED] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#1E4D40]">
+                  Python · TS · AWS
+                </span>
               </div>
             </div>
           </div>

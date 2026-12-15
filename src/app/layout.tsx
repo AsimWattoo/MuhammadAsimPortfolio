@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const newsreader = Newsreader({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -17,17 +18,17 @@ const jakarta = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Asim — AI Engineer & Principal AI Systems Architect",
+  title: "Muhammad Asim — Applied AI Engineer",
   description:
-    "Portfolio of Muhammad Asim, Founder & Principal AI Systems Architect at Axontick. Building production Voice AI agents, RAG pipelines, multi-agent workflows, and full-stack AI platforms.",
+    "Applied AI Engineer with 4+ years of experience building production RAG pipelines, multi-agent systems, voice AI, and full-stack cloud applications.",
   openGraph: {
-    title: "Muhammad Asim — AI Engineer & Principal AI Systems Architect",
+    title: "Muhammad Asim — Applied AI Engineer",
     description:
-      "Production Voice AI receptionists, multi-agent workflows, RAG systems, and full-stack AI platforms.",
+      "A guided overview of Muhammad Asim's engineering experience, production AI systems, and technical craft.",
     type: "website",
   },
 };
@@ -36,9 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
+      className={`${newsreader.variable} ${jakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#070709] text-[#F4F3EE] font-sans selection:bg-[#C8FF2E] selection:text-[#070709]">
+      <body className="min-h-screen bg-[#FAF8F5] text-[#18181B] font-sans selection:bg-[#1E4D40] selection:text-[#FAF8F5]">
         {children}
       </body>
     </html>

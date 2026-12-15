@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Search, PlayCircle, X } from "lucide-react";
+import { ArrowUpRight, Search, PlayCircle, X, ChevronDown } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import type { Project, Testimonial } from "@/types/portfolio";
 import { ProjectModal } from "@/components/ProjectModal";
@@ -11,6 +11,15 @@ interface ProjectsSectionProps {
   projects: Project[];
   testimonials: Testimonial[];
 }
+
+const FEATURED_IDS = new Set([
+  "authortales",
+  "youth-revisited-chatbot",
+  "youth-revisited-voice-agent",
+  "lab-report-automation",
+  "bbpp-voice-receptionist",
+  "bbpp-invoice-parsing-automation",
+]);
 
 const FILTER_GROUPS = [
   { id: "all", label: "All Systems" },
@@ -33,12 +42,14 @@ function matchesFilterGroup(project: Project, filter: FilterId): boolean {
   }
   if (filter === "automation") {
     return (
-      project.tags.includes("Automation") ||
-      project.tags.includes("Workflow") ||
-      project.tags.includes("Scraping") ||
-      project.tags.includes("Data Entry") ||
-      project.tags.includes("Email")
-    ) && !project.tags.includes("Voice") && !project.tags.includes("Chatbot");
+      (project.tags.includes("Automation") ||
+        project.tags.includes("Workflow") ||
+        project.tags.includes("Scraping") ||
+        project.tags.includes("Data Entry") ||
+        project.tags.includes("Email")) &&
+      !project.tags.includes("Voice") &&
+      !project.tags.includes("Chatbot")
+    );
   }
   return (
     project.tags.includes("Website") ||
@@ -54,11 +65,14 @@ export function ProjectsSection({
   const sectionRef = useRef<HTMLElement>(null);
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const filteredProjects = useMemo(() => {
+  const isFiltering = activeFilter !== "all" || searchQuery.trim().length > 0;
+
+  const displayedProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return projects.filter((project) => {
+    const filtered = projects.filter((project) => {
       if (!matchesFilterGroup(project, activeFilter)) return false;
       if (!q) return true;
       return (
@@ -69,20 +83,28 @@ export function ProjectsSection({
         project.tools.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [projects, activeFilter, searchQuery]);
+
+    if (!isFiltering && !showAll) {
+      return filtered.filter((p) => FEATURED_IDS.has(p.id));
+    }
+    return filtered;
+  }, [projects, activeFilter, searchQuery, isFiltering, showAll]);
 
   useGSAP(
     () => {
-      gsap.from(".projects-header", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-        },
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".projects-header", {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
       });
     },
     { scope: sectionRef }
@@ -97,35 +119,43 @@ export function ProjectsSection({
     <section
       id="projects"
       ref={sectionRef}
-      className="border-b border-[rgba(244,243,238,0.08)] bg-[#070709] py-20 lg:py-28"
+      className="border-b border-[#E5E0D8] bg-[#FAF8F5] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         {/* Header */}
         <div className="projects-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C8FF2E]">
-              Selected Work // {projects.length} Shipped Systems
+            <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
+              03 — Selected Case Studies
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F4F3EE] sm:text-5xl">
-              Production Portfolio
+            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+              Production Systems in Detail
             </h2>
+            <p className="mt-2 max-w-xl text-sm text-[#52525B]">
+              Click any project to inspect its architecture, screenshots, demo
+              video, and client outcome.
+            </p>
           </div>
 
           {/* Search Bar */}
-          <div className="relative w-full lg:w-80">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9891]" />
+          <div className="relative w-full lg:w-72">
+            <label htmlFor="project-search" className="sr-only">
+              Search projects
+            </label>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]" />
             <input
+              id="project-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search AI, n8n, Vapi, Next.js..."
-              className="w-full rounded-full border border-[rgba(244,243,238,0.14)] bg-[#0E0F13] py-2.5 pl-10 pr-9 text-sm text-[#F4F3EE] placeholder:text-[#9A9891]/70 focus:border-[#C8FF2E] focus:outline-none"
+              placeholder="Filter by tool or domain..."
+              className="min-h-[44px] w-full rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] py-2.5 pl-10 pr-9 text-sm text-[#18181B] placeholder:text-[#52525B]/70 focus:border-[#1E4D40] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9A9891] hover:text-[#F4F3EE]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#52525B] hover:text-[#18181B]"
                 aria-label="Clear search"
               >
                 <X className="h-4 w-4" />
@@ -143,10 +173,10 @@ export function ProjectsSection({
                 key={group.id}
                 type="button"
                 onClick={() => setActiveFilter(group.id)}
-                className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                className={`min-h-[40px] cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? "bg-[#C8FF2E] text-[#070709] font-semibold"
-                    : "border border-[rgba(244,243,238,0.12)] bg-[#0E0F13] text-[#9A9891] hover:border-[rgba(244,243,238,0.3)] hover:text-[#F4F3EE]"
+                    ? "bg-[#1E4D40] text-[#FAF8F5]"
+                    : "border border-[#E5E0D8] bg-[#FFFFFF] text-[#52525B] hover:border-[#1E4D40]/40 hover:text-[#18181B]"
                 }`}
               >
                 {group.label}
@@ -156,12 +186,12 @@ export function ProjectsSection({
         </div>
 
         {/* Grid */}
-        {filteredProjects.length === 0 ? (
-          <div className="rounded-2xl border border-[rgba(244,243,238,0.1)] bg-[#0E0F13] p-12 text-center">
-            <p className="font-display text-lg font-semibold text-[#F4F3EE]">
+        {displayedProjects.length === 0 ? (
+          <div className="rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-12 text-center">
+            <p className="font-display text-lg font-semibold text-[#18181B]">
               No matching systems found
             </p>
-            <p className="mt-2 text-sm text-[#9A9891]">
+            <p className="mt-2 text-sm text-[#52525B]">
               Try clearing your search or switching category filters.
             </p>
             <button
@@ -170,14 +200,14 @@ export function ProjectsSection({
                 setActiveFilter("all");
                 setSearchQuery("");
               }}
-              className="mt-5 rounded-full border border-[rgba(244,243,238,0.16)] px-4 py-2 text-xs font-medium text-[#C8FF2E] hover:bg-[#14161C]"
+              className="mt-5 min-h-[44px] cursor-pointer rounded-xl border border-[#E5E0D8] px-4 py-2 text-xs font-medium text-[#1E4D40] hover:bg-[#FAF8F5]"
             >
               Reset Filters
             </button>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => {
+            {displayedProjects.map((project) => {
               const cover = project.image || project.images?.[0];
               const hasVideo = Boolean(
                 project.video || (project.videos && project.videos.length > 0)
@@ -187,33 +217,32 @@ export function ProjectsSection({
                 <article
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[rgba(244,243,238,0.1)] bg-[#0E0F13] transition-all duration-300 hover:-translate-y-1 hover:border-[#C8FF2E]/45"
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#1E4D40]/50 hover:shadow-sm"
                 >
                   {/* Cover */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(244,243,238,0.08)] bg-[#14161C]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E5E0D8] bg-[#F2EFE9]">
                     {cover ? (
                       <Image
                         src={cover}
                         alt={project.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center font-mono-tech text-xs text-[#9A9891]">
+                      <div className="flex h-full items-center justify-center font-mono-tech text-xs text-[#52525B]">
                         {project.category}
                       </div>
                     )}
 
-                    {/* Badges */}
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="rounded-full border border-[rgba(244,243,238,0.16)] bg-[#070709]/85 px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F3EE] backdrop-blur-md">
+                    <div className="absolute top-3 left-3">
+                      <span className="rounded-lg bg-[#FFFFFF]/90 px-2.5 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#18181B] backdrop-blur-sm">
                         {project.market}
                       </span>
                     </div>
 
                     {hasVideo && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-[#070709]/85 px-2.5 py-1 font-mono-tech text-[10px] text-[#C8FF2E] backdrop-blur-md">
+                      <div className="absolute top-3 right-3 flex items-center gap-1 rounded-lg bg-[#1E4D40]/90 px-2.5 py-1 font-mono-tech text-[10px] text-[#FAF8F5] backdrop-blur-sm">
                         <PlayCircle className="h-3 w-3" />
                         <span>Demo</span>
                       </div>
@@ -224,32 +253,32 @@ export function ProjectsSection({
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#C8FF2E]">
+                        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#1E4D40]">
                           {project.category}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#9A9891] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C8FF2E]" />
+                        <ArrowUpRight className="h-4 w-4 text-[#52525B] transition-colors group-hover:text-[#1E4D40]" />
                       </div>
 
-                      <h3 className="font-display text-lg font-bold leading-snug text-[#F4F3EE] group-hover:text-[#C8FF2E] transition-colors">
+                      <h3 className="font-display text-xl font-semibold leading-snug text-[#18181B] group-hover:text-[#1E4D40] transition-colors">
                         {project.title}
                       </h3>
 
-                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#9A9891]">
+                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#52525B]">
                         {project.description}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[rgba(244,243,238,0.08)] pt-4">
+                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#E5E0D8] pt-4">
                       {project.tools.slice(0, 4).map((tool) => (
                         <span
                           key={tool}
-                          className="rounded-md border border-[rgba(244,243,238,0.08)] bg-[#14161C] px-2 py-0.5 font-mono-tech text-[11px] text-[#9A9891]"
+                          className="rounded-md border border-[#E5E0D8] bg-[#FAF8F5] px-2 py-0.5 font-mono-tech text-[11px] text-[#52525B]"
                         >
                           {tool}
                         </span>
                       ))}
                       {project.tools.length > 4 && (
-                        <span className="rounded-md bg-[#14161C] px-2 py-0.5 font-mono-tech text-[11px] text-[#C8FF2E]">
+                        <span className="rounded-md bg-[#E7F0ED] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[#1E4D40]">
                           +{project.tools.length - 4}
                         </span>
                       )}
@@ -258,6 +287,28 @@ export function ProjectsSection({
                 </article>
               );
             })}
+          </div>
+        )}
+
+        {/* Calm Expand/Collapse Archive Toggle */}
+        {!isFiltering && projects.length > FEATURED_IDS.size && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+            >
+              <span>
+                {showAll
+                  ? "Show Curated Highlights Only"
+                  : `View All ${projects.length} Shipped Systems`}
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
           </div>
         )}
       </div>

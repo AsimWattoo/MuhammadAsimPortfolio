@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Briefcase, GraduationCap, CheckCircle2 } from "lucide-react";
+import { Briefcase, GraduationCap, ArrowRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const EXPERIENCES = [
@@ -11,10 +11,18 @@ const EXPERIENCES = [
     period: "April 2026 – August 2026",
     highlights: [
       "Engineered an enterprise GRC Compliance platform using Nest.js and Next.js alongside a dedicated FastAPI AI microservice.",
-      "Built staging and production Docker Compose environments with automated Jenkins and GitHub CI/CD pipelines for testing and deployment.",
+      "Created staging and production Docker Compose setups with automated Jenkins and GitHub CI/CD pipelines for testing and deployment.",
       "Integrated RAG with OpenSearch and Claude API for policy generation, conflict detection, framework control reviews, and automated findings.",
     ],
-    stack: ["Nest.js", "Next.js", "FastAPI", "OpenSearch", "Claude API", "Docker", "Jenkins"],
+    stack: [
+      "Nest.js",
+      "Next.js",
+      "FastAPI",
+      "OpenSearch",
+      "Claude API",
+      "Docker",
+      "Jenkins",
+    ],
   },
   {
     role: "AI Engineer",
@@ -23,10 +31,17 @@ const EXPERIENCES = [
     highlights: [
       "Build and deploy production RAG applications and AI automations in Python, TypeScript, and SQL.",
       "Turn AI prototypes into scalable, reliable features inside existing platforms with real-time data processing.",
-      "Deploy cloud workloads across AWS (ECS, Fargate, Lambda, SQS, SES, S3, CloudFront) and Azure (AKS, ACR, PostgreSQL, Blob Storage, Azure AI Foundry).",
+      "Deploy workloads across AWS (ECS, Fargate, Lambda, SQS, SES, S3, CloudFront) and Azure (AKS, ACR, PostgreSQL, Blob Storage, Azure AI Foundry).",
       "Cut Lab Explanation Report creation time from ~2 hours to under 5 minutes and reduced cost from ~$40 to ~$0.10 per report.",
     ],
-    stack: ["Python", "TypeScript", "SQL", "AWS ECS/Lambda", "Azure AKS", "RAG"],
+    stack: [
+      "Python",
+      "TypeScript",
+      "SQL",
+      "AWS ECS & Lambda",
+      "Azure AKS",
+      "RAG",
+    ],
   },
   {
     role: "Full Stack Developer",
@@ -46,17 +61,20 @@ export function ExperienceSection() {
 
   useGSAP(
     () => {
-      gsap.from(".exp-card", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-        },
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".exp-reveal", {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
       });
     },
     { scope: sectionRef }
@@ -66,47 +84,47 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="border-b border-[rgba(244,243,238,0.08)] bg-[#070709] py-20 lg:py-28"
+      className="border-b border-[#E5E0D8] bg-[#F2EFE9]/55 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C8FF2E]">
-              Career Track Record
+            <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
+              02 — Experience &amp; Education
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F4F3EE] sm:text-4xl">
-              Work Experience &amp; Education
+            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+              Where I&apos;ve Built &amp; Shipped
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#9A9891]">
-            4+ years shipping production AI microservices, enterprise GRC
-            platforms, and high-throughput full-stack systems.
+          <p className="max-w-md text-sm leading-relaxed text-[#52525B]">
+            A track record of turning complex LLM and data workflows into
+            dependable software used by real teams and customers.
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Experience Timeline */}
-          <div className="space-y-6 lg:col-span-8">
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Timeline */}
+          <div className="space-y-5 lg:col-span-8">
             {EXPERIENCES.map((exp) => (
               <article
                 key={`${exp.company}-${exp.role}`}
-                className="exp-card rounded-2xl border border-[rgba(244,243,238,0.1)] bg-[#0E0F13] p-6 sm:p-7 transition-colors hover:border-[#C8FF2E]/35"
+                className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 sm:p-8 transition-colors duration-200 hover:border-[#1E4D40]/40"
               >
-                <div className="flex flex-col gap-2 border-b border-[rgba(244,243,238,0.08)] pb-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgba(244,243,238,0.12)] bg-[#14161C] text-[#C8FF2E]">
+                <div className="flex flex-col gap-2 border-b border-[#E5E0D8] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F0ED] text-[#1E4D40]">
                       <Briefcase className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-[#F4F3EE] sm:text-xl">
+                      <h3 className="font-display text-xl font-semibold text-[#18181B]">
                         {exp.role}
                       </h3>
-                      <p className="text-sm font-medium text-[#C8FF2E]">
+                      <p className="text-sm font-medium text-[#1E4D40]">
                         {exp.company}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono-tech text-xs text-[#9A9891]">
+                  <span className="font-mono-tech text-xs text-[#52525B]">
                     {exp.period}
                   </span>
                 </div>
@@ -115,19 +133,22 @@ export function ExperienceSection() {
                   {exp.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#9A9891]"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#52525B]"
                     >
-                      <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-[#22B07D]" />
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4D40]"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 pt-2">
+                <div className="mt-5 flex flex-wrap gap-1.5 pt-1">
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[rgba(244,243,238,0.08)] bg-[#14161C] px-2.5 py-1 font-mono-tech text-[11px] text-[#F4F3EE]/85"
+                      className="rounded-lg bg-[#FAF8F5] border border-[#E5E0D8] px-2.5 py-1 font-mono-tech text-[11px] text-[#52525B]"
                     >
                       {tech}
                     </span>
@@ -137,60 +158,59 @@ export function ExperienceSection() {
             ))}
           </div>
 
-          {/* Education & Hiring Highlights Sidebar */}
-          <div className="space-y-6 lg:col-span-4">
-            <div className="exp-card rounded-2xl border border-[rgba(244,243,238,0.1)] bg-[#0E0F13] p-6">
+          {/* Education & Leadership Sidebar */}
+          <div className="space-y-5 lg:col-span-4">
+            <div className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(244,243,238,0.12)] bg-[#14161C] text-[#C8FF2E]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F0ED] text-[#1E4D40]">
                   <GraduationCap className="h-5 w-5" />
                 </div>
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#9A9891]">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#52525B]">
                   Education
                 </span>
               </div>
-              <h3 className="font-display text-lg font-bold text-[#F4F3EE]">
+              <h3 className="font-display text-lg font-semibold text-[#18181B]">
                 B.S. in Software Engineering
               </h3>
-              <p className="mt-1 text-sm text-[#C8FF2E]">
+              <p className="mt-1 text-sm font-medium text-[#1E4D40]">
                 COMSATS University Islamabad
               </p>
-              <p className="mt-2 font-mono-tech text-xs text-[#9A9891]">
+              <p className="mt-2 font-mono-tech text-xs text-[#52525B]">
                 Graduated January 2023
               </p>
             </div>
 
-            <div className="exp-card rounded-2xl border border-[#C8FF2E]/25 bg-[#0E0F13] p-6">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-[#C8FF2E]">
-                Verified Production Impact
+            <div className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
+              <p className="font-mono-tech text-xs uppercase tracking-wider text-[#1E4D40]">
+                Engineering Leadership
               </p>
-              <div className="mt-5 space-y-5">
-                <div className="border-b border-[rgba(244,243,238,0.08)] pb-4">
-                  <p className="font-display text-2xl font-bold text-[#F4F3EE]">
-                    13K+ Orders / $400K+
+              <div className="mt-4 space-y-4">
+                <div className="border-b border-[#E5E0D8] pb-4">
+                  <p className="font-display text-lg font-semibold text-[#18181B]">
+                    Vera Health Assistant
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9A9891]">
-                    Processed by the AuthorTales microservices AI publishing
-                    engine built on Next.js, Node.js, Docker, and AWS.
+                  <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
+                    Lead Engineer (Team of 2) — Multi-namespace RAG, tiered
+                    GPT-5.6 / GPT-4o routing, and structured evaluation metrics.
                   </p>
                 </div>
-                <div className="border-b border-[rgba(244,243,238,0.08)] pb-4">
-                  <p className="font-display text-2xl font-bold text-[#C8FF2E]">
-                    ~2 hrs → &lt;5 mins
+                <div className="border-b border-[#E5E0D8] pb-4">
+                  <p className="font-display text-lg font-semibold text-[#18181B]">
+                    TrustedICs Chip Design
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9A9891]">
-                    Reduced Lab Explanation Report generation latency and cut
-                    per-report cost from ~$40 to ~$0.10.
+                  <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
+                    Lead Engineer (Team of 4) — Kubernetes-routed agentic EDA
+                    platform with live streaming and code review ownership.
                   </p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#F4F3EE]">
-                    Team Leadership
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9A9891]">
-                    Led engineering teams of 2–4 developers across LangGraph
-                    health agents (Vera) and Kubernetes agentic platforms
-                    (TrustedICs).
-                  </p>
+                  <a
+                    href="#projects"
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1E4D40] hover:underline"
+                  >
+                    See selected case studies below
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>

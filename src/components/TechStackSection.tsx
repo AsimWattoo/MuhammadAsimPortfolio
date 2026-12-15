@@ -1,107 +1,401 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Cpu, Code2, CloudCog } from "lucide-react";
+import {
+  Activity,
+  Braces,
+  Cpu,
+  FileText,
+  PhoneCall,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import type { Technology } from "@/types/portfolio";
 
-interface TechStackSectionProps {
-  technologies: Technology[];
+type SkillCategory =
+  | "all"
+  | "ai"
+  | "engineering"
+  | "data"
+  | "cloud"
+  | "automation";
+
+interface SkillItem {
+  name: string;
+  detail: string;
+  category: Exclude<SkillCategory, "all">;
+  logoSrc?: string;
+  icon?: LucideIcon;
 }
 
-const SKILL_DOMAINS = [
+const FILTER_TABS: { id: SkillCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "ai", label: "AI & Agents" },
+  { id: "engineering", label: "Languages & Frameworks" },
+  { id: "data", label: "Data & Vector Search" },
+  { id: "cloud", label: "Cloud & DevOps" },
+  { id: "automation", label: "Automation & Ops" },
+];
+
+const SKILLS: SkillItem[] = [
+  // AI & Agents
   {
-    index: "01",
-    title: "AI & Agentic Systems",
+    name: "OpenAI",
+    detail: "GPT-5.6, GPT-4o & Embeddings",
+    category: "ai",
+    logoSrc: "/assets/technologies/open-ai-dark.png",
+  },
+  {
+    name: "Claude AI",
+    detail: "Sonnet 5 & Policy RAG",
+    category: "ai",
+    logoSrc: "/assets/technologies/claude.png",
+  },
+  {
+    name: "Gemini",
+    detail: "Multimodal & Triage",
+    category: "ai",
+    logoSrc: "/assets/technologies/gemini-dark.png",
+  },
+  {
+    name: "LangGraph",
+    detail: "Stateful Agent Workflows",
+    category: "ai",
+    logoSrc: "/assets/technologies/logos/langgraph.svg",
+  },
+  {
+    name: "LangChain",
+    detail: "LLM Chains & Tooling",
+    category: "ai",
+    logoSrc: "/assets/technologies/logos/langchain.svg",
+  },
+  {
+    name: "Model Context Protocol",
+    detail: "MCP Servers & OAuth 2.1",
+    category: "ai",
+    logoSrc: "/assets/technologies/logos/mcp.svg",
+  },
+  {
+    name: "RAG Systems",
+    detail: "Hybrid Search & Re-Ranking",
+    category: "ai",
+    icon: Search,
+  },
+  {
+    name: "Structured Outputs",
+    detail: "Constrained JSON Schemas",
+    category: "ai",
+    icon: Braces,
+  },
+  {
+    name: "AI Guardrails",
+    detail: "Tiered Routing & Safety",
+    category: "ai",
+    icon: ShieldCheck,
+  },
+  {
+    name: "Agent Evaluation",
+    detail: "Accuracy & LLM-Judge Evals",
+    category: "ai",
+    icon: Activity,
+  },
+  {
+    name: "Prompt Engineering",
+    detail: "Deterministic Reasoning",
+    category: "ai",
+    icon: Sparkles,
+  },
+  {
+    name: "Vapi.ai",
+    detail: "24/7 Voice Receptionists",
+    category: "ai",
+    logoSrc: "/assets/technologies/vapi.ai.png",
+  },
+  {
+    name: "Retell.ai",
+    detail: "Low-Latency Voice Agents",
+    category: "ai",
+    icon: PhoneCall,
+  },
+  {
+    name: "Nano Banana 2",
+    detail: "Consistent Image Generation",
+    category: "ai",
     icon: Cpu,
-    skills: [
-      "Production AI",
-      "Retrieval-Augmented Generation (RAG)",
-      "Hybrid Search (Semantic + Lexical)",
-      "LangGraph",
-      "LangChain",
-      "AI Agents & Orchestration",
-      "Prompt Engineering",
-      "LLM-Judge Re-Ranking",
-      "Guardrails & Tiered Routing",
-      "OpenAI (GPT-5.6 / GPT-4o / Embeddings)",
-      "Claude API (Sonnet 5)",
-      "Gemini",
-      "Nano Banana 2",
-      "Vapi.ai Voice Agents",
-    ],
+  },
+
+  // Languages & Frameworks
+  {
+    name: "Python",
+    detail: "AI & Backend Services",
+    category: "engineering",
+    logoSrc: "/assets/technologies/python.png",
   },
   {
-    index: "02",
-    title: "Programming, APIs & Data",
-    icon: Code2,
-    skills: [
-      "Python",
-      "FastAPI",
-      "TypeScript",
-      "JavaScript",
-      "Next.js",
-      "Node.js",
-      "Nest.js",
-      "React",
-      "API Development",
-      "Real-Time Streaming",
-      "SQL",
-      "PostgreSQL",
-      "NoSQL (MongoDB)",
-      "Pinecone",
-      "OpenSearch",
-    ],
+    name: "FastAPI",
+    detail: "High-Speed AI Microservices",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/fastapi.svg",
   },
   {
-    index: "03",
-    title: "Cloud, DevOps & Automation",
-    icon: CloudCog,
-    skills: [
-      "AWS (ECS Fargate, Lambda, SQS, S3, SES, CloudFront, ALB, CodePipeline, CodeBuild)",
-      "Azure (AKS, ACR, PostgreSQL, Blob Storage, Azure AI Foundry)",
-      "Docker & Docker Compose",
-      "Kubernetes",
-      "CI/CD (Jenkins, GitHub)",
-      "Scalable Architecture",
-      "n8n",
-      "Make.com",
-      "Twilio",
-      "AWS Textract",
-    ],
+    name: "TypeScript",
+    detail: "Full-Stack Type Safety",
+    category: "engineering",
+    logoSrc: "/assets/technologies/typescript.png",
+  },
+  {
+    name: "JavaScript",
+    detail: "Web & Async Runtimes",
+    category: "engineering",
+    logoSrc: "/assets/technologies/javascript.png",
+  },
+  {
+    name: "Next.js",
+    detail: "App Router & SSR",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/nextjs.svg",
+  },
+  {
+    name: "Node.js",
+    detail: "Scalable APIs & Workers",
+    category: "engineering",
+    logoSrc: "/assets/technologies/node js.png",
+  },
+  {
+    name: "Nest.js",
+    detail: "Enterprise GRC Backends",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/nestjs.svg",
+  },
+  {
+    name: "Express.js",
+    detail: "REST & Webhook Services",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/expressjs.svg",
+  },
+  {
+    name: "React",
+    detail: "Interactive Interfaces",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/react.svg",
+  },
+  {
+    name: "Socket.io",
+    detail: "Real-Time Streaming",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/socketio.svg",
+  },
+  {
+    name: "Tailwind CSS",
+    detail: "Responsive Design Systems",
+    category: "engineering",
+    logoSrc: "/assets/technologies/logos/tailwindcss.svg",
+  },
+
+  // Data & Vector Search
+  {
+    name: "Pinecone",
+    detail: "Managed Vector Retrieval",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/pinecone.svg",
+  },
+  {
+    name: "OpenSearch",
+    detail: "Semantic + Lexical Search",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/opensearch.svg",
+  },
+  {
+    name: "PostgreSQL",
+    detail: "Relational & SQL Data",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/postgresql.svg",
+  },
+  {
+    name: "MongoDB",
+    detail: "NoSQL Document Store",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/mongodb.svg",
+  },
+  {
+    name: "MySQL",
+    detail: "Structured ETL Pipelines",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/mysql.svg",
+  },
+  {
+    name: "Firebase",
+    detail: "Auth & Real-Time Sync",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/firebase.svg",
+  },
+  {
+    name: "Airtable",
+    detail: "Operational Databases",
+    category: "data",
+    logoSrc: "/assets/technologies/logos/airtable.svg",
+  },
+
+  // Cloud & DevOps
+  {
+    name: "AWS",
+    detail: "ECS Fargate, Lambda, SQS, S3",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/aws.svg",
+  },
+  {
+    name: "Azure",
+    detail: "AKS, ACR & AI Foundry",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/azure.svg",
+  },
+  {
+    name: "Docker & Compose",
+    detail: "Containerized Deployments",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/docker.svg",
+  },
+  {
+    name: "Kubernetes",
+    detail: "Cluster & Session Routing",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/kubernetes.svg",
+  },
+  {
+    name: "Jenkins & CI/CD",
+    detail: "Jenkins, GitHub & CodeBuild",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/jenkins.svg",
+  },
+  {
+    name: "GitHub Actions",
+    detail: "Automated Testing & Deploy",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/githubactions.svg",
+  },
+  {
+    name: "SIP & WebRTC",
+    detail: "Carrier Telephony & Audio",
+    category: "cloud",
+    logoSrc: "/assets/technologies/logos/webrtc.svg",
+  },
+
+  // Automation & Ops
+  {
+    name: "n8n",
+    detail: "Autonomous Workflows",
+    category: "automation",
+    logoSrc: "/assets/technologies/n8n-dark.png",
+  },
+  {
+    name: "Make.com",
+    detail: "Operations Automation",
+    category: "automation",
+    logoSrc: "/assets/technologies/make-com-dark.png",
+  },
+  {
+    name: "Twilio",
+    detail: "Telephony & SMS Routing",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/twilio.svg",
+  },
+  {
+    name: "WhatsApp API",
+    detail: "Omnichannel Support Triage",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/whatsapp.svg",
+  },
+  {
+    name: "AWS Textract",
+    detail: "Document & Invoice OCR",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/aws.svg",
+  },
+  {
+    name: "Gotenberg",
+    detail: "Automated PDF Generation",
+    category: "automation",
+    icon: FileText,
+  },
+  {
+    name: "Google Workspace",
+    detail: "Sheets, Drive & Gmail APIs",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/googleworkspace.svg",
+  },
+  {
+    name: "GoHighLevel",
+    detail: "CRM & Lead Pipelines",
+    category: "automation",
+    logoSrc: "/assets/technologies/go-high-level.png",
+  },
+  {
+    name: "Resend",
+    detail: "Transactional Email APIs",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/resend.svg",
+  },
+  {
+    name: "Stripe API",
+    detail: "Billing & Subscriptions",
+    category: "automation",
+    logoSrc: "/assets/technologies/logos/stripe.svg",
   },
 ];
 
-export function TechStackSection({ technologies }: TechStackSectionProps) {
+export function TechStackSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [activeCategory, setActiveCategory] = useState<SkillCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredSkills = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return SKILLS.filter((item) => {
+      if (activeCategory !== "all" && item.category !== activeCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.detail.toLowerCase().includes(q)
+      );
+    });
+  }, [activeCategory, searchQuery]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<SkillCategory, number> = {
+      all: SKILLS.length,
+      ai: 0,
+      engineering: 0,
+      data: 0,
+      cloud: 0,
+      automation: 0,
+    };
+    for (const skill of SKILLS) {
+      counts[skill.category] += 1;
+    }
+    return counts;
+  }, []);
 
   useGSAP(
     () => {
-      gsap.from(".skill-domain-card", {
-        y: 26,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-        },
-      });
-
-      gsap.from(".tech-pill", {
-        y: 16,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.035,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".tech-logo-grid",
-          start: "top 88%",
-          once: true,
-        },
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".skills-header", {
+          y: 18,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
       });
     },
     { scope: sectionRef }
@@ -111,89 +405,136 @@ export function TechStackSection({ technologies }: TechStackSectionProps) {
     <section
       id="stack"
       ref={sectionRef}
-      className="border-b border-[rgba(244,243,238,0.08)] bg-[#0E0F13] py-20 lg:py-28"
+      className="border-b border-[#E5E0D8] bg-[#F2EFE9]/55 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="skills-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C8FF2E]">
-              Technical Capabilities &amp; Tooling
+            <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
+              04 — Technical Craft
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F4F3EE] sm:text-4xl">
-              Skills &amp; Engineering Stack
+            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+              Skills, Tools &amp; Technologies
             </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#52525B]">
+              Filter by domain or search to inspect the AI frameworks,
+              languages, databases, and cloud infrastructure I ship with.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#9A9891]">
-            4+ years of production experience bridging research-grade LLM
-            prototypes and scalable, cloud-deployed AI applications.
-          </p>
+
+          <div className="relative w-full lg:w-72">
+            <label htmlFor="skills-search" className="sr-only">
+              Search skills and technologies
+            </label>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]" />
+            <input
+              id="skills-search"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search AWS, MCP, RAG, Python..."
+              className="min-h-[44px] w-full rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] py-2.5 pl-10 pr-9 text-sm text-[#18181B] placeholder:text-[#52525B]/70 focus:border-[#1E4D40] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#52525B] hover:text-[#18181B]"
+                aria-label="Clear skills search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* 3-Column CV Skills Matrix */}
-        <div className="grid gap-6 lg:grid-cols-3">
-          {SKILL_DOMAINS.map((domain) => {
-            const Icon = domain.icon;
+        {/* Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter skills by category"
+          className="mb-8 flex flex-wrap gap-2"
+        >
+          {FILTER_TABS.map((tab) => {
+            const isActive = activeCategory === tab.id;
             return (
-              <div
-                key={domain.index}
-                className="skill-domain-card flex flex-col rounded-2xl border border-[rgba(244,243,238,0.1)] bg-[#070709] p-6 transition-colors hover:border-[#C8FF2E]/40"
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={isActive}
+                type="button"
+                onClick={() => setActiveCategory(tab.id)}
+                className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "bg-[#1E4D40] text-[#FAF8F5]"
+                    : "border border-[#E5E0D8] bg-[#FFFFFF] text-[#52525B] hover:border-[#1E4D40]/40 hover:text-[#18181B]"
+                }`}
               >
-                <div className="mb-5 flex items-center justify-between border-b border-[rgba(244,243,238,0.08)] pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(244,243,238,0.12)] bg-[#14161C] text-[#C8FF2E]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display text-lg font-bold text-[#F4F3EE]">
-                      {domain.title}
-                    </h3>
-                  </div>
-                  <span className="font-mono-tech text-xs text-[#9A9891]">
-                    {domain.index}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {domain.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-[rgba(244,243,238,0.1)] bg-[#14161C] px-2.5 py-1.5 font-mono-tech text-[11px] leading-snug text-[#F4F3EE]/90 transition-colors hover:border-[#C8FF2E]/40 hover:text-[#C8FF2E]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                <span>{tab.label}</span>
+                <span
+                  className={`font-mono-tech text-[10px] ${
+                    isActive ? "text-[#FAF8F5]/80" : "text-[#52525B]/75"
+                  }`}
+                >
+                  {categoryCounts[tab.id]}
+                </span>
+              </button>
             );
           })}
         </div>
 
-        {/* Visual Technology Logos */}
-        <div className="tech-logo-grid mt-10 border-t border-[rgba(244,243,238,0.08)] pt-10">
-          <p className="mb-5 font-mono-tech text-xs uppercase tracking-wider text-[#9A9891]">
-            Core Platforms &amp; Runtimes
-          </p>
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {technologies.map((tech) => (
-              <div
-                key={tech.name}
-                className="tech-pill flex items-center gap-3 rounded-xl border border-[rgba(244,243,238,0.1)] bg-[#070709] px-4 py-3 transition-colors hover:border-[#C8FF2E]/40"
-              >
-                <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md bg-white/95 p-1">
-                  <Image
-                    src={tech.src}
-                    alt={tech.name}
-                    fill
-                    className="object-contain p-0.5"
-                    sizes="28px"
-                  />
-                </div>
-                <span className="truncate text-sm font-medium text-[#F4F3EE]">
-                  {tech.name}
-                </span>
-              </div>
-            ))}
+        {/* Cohesive Filterable Grid */}
+        {filteredSkills.length === 0 ? (
+          <div className="rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-10 text-center">
+            <p className="font-display text-lg font-medium text-[#18181B]">
+              No matching skills found
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("all");
+                setSearchQuery("");
+              }}
+              className="mt-4 min-h-[44px] cursor-pointer rounded-xl border border-[#E5E0D8] px-4 py-2 text-xs font-medium text-[#1E4D40] hover:bg-[#FAF8F5]"
+            >
+              Reset Filters
+            </button>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {filteredSkills.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.name}
+                  className="flex items-center gap-3.5 rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 transition-colors duration-200 hover:border-[#1E4D40]/40"
+                >
+                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#FAF8F5]">
+                    {item.logoSrc ? (
+                      <Image
+                        src={item.logoSrc}
+                        alt={item.name}
+                        fill
+                        className="object-contain p-1.5"
+                        sizes="40px"
+                      />
+                    ) : Icon ? (
+                      <Icon className="h-4 w-4 text-[#1E4D40]" />
+                    ) : null}
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#18181B]">
+                      {item.name}
+                    </p>
+                    <p className="truncate text-xs text-[#52525B]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

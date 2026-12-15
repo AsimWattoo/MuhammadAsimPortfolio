@@ -1,64 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #070709;
-  --bg-graphite: #0e0f13;
-  --bg-elevated: #14161c;
-  --text-ivory: #f4f3ee;
-  --text-slate: #9a9891;
-  --accent-lime: #c8ff2e;
-  --accent-emerald: #22b07d;
-  --border-hairline: rgba(244, 243, 238, 0.1);
+  --bg-paper: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efe9;
+  --text-ink: #18181b;
+  --text-muted: #52525b;
+  --accent-sage: #1e4d40;
+  --accent-sage-hover: #163b31;
+  --accent-sage-soft: #e7f0ed;
+  --border-stone: #e5e0d8;
 }
 
 @theme inline {
-  --color-background: var(--bg-obsidian);
-  --color-foreground: var(--text-ivory);
-  --font-display: var(--font-syne);
+  --color-background: var(--bg-paper);
+  --color-foreground: var(--text-ink);
+  --font-display: var(--font-display);
   --font-sans: var(--font-jakarta);
   --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-ivory);
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
   font-family: var(--font-jakarta), system-ui, sans-serif;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
 }
 
 .font-mono-tech {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-/* Subtle architectural grid background */
-.bg-architectural-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(244, 243, 238, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 243, 238, 0.035) 1px, transparent 1px);
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-sage);
+  outline-offset: 2px;
 }
 
-/* Subtle noise texture overlay */
-.bg-noise {
-  background-image: radial-gradient(rgba(244, 243, 238, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Custom scrollbar */
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: #faf8f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #23252e;
+  background: #d6d0c4;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8ff2e;
+  background: #1e4d40;
 }
