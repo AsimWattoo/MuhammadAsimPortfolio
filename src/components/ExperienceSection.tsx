@@ -64,10 +64,10 @@ export function ExperienceSection() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".exp-reveal", {
-          y: 18,
+          y: 22,
           opacity: 0,
           duration: 0.65,
-          stagger: 0.1,
+          stagger: 0.12,
           ease: "power2.out",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -75,6 +75,21 @@ export function ExperienceSection() {
             once: true,
           },
         });
+
+        gsap.fromTo(
+          ".exp-timeline-line",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".exp-timeline-wrap",
+              start: "top 75%",
+              end: "bottom 65%",
+              scrub: 0.5,
+            },
+          }
+        );
       });
     },
     { scope: sectionRef }
@@ -84,7 +99,8 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="border-b border-[#E5E0D8] bg-[#F2EFE9]/55 py-20 lg:py-28"
+      data-parallax-section
+      className="relative z-20 border-b border-[#E5E0D8] bg-[#F2EFE9] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -103,13 +119,23 @@ export function ExperienceSection() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Timeline */}
-          <div className="space-y-5 lg:col-span-8">
+          {/* Timeline with Self-Drawing Progress Line */}
+          <div className="exp-timeline-wrap relative space-y-5 pl-6 sm:pl-8 lg:col-span-8">
+            <div
+              aria-hidden="true"
+              className="absolute top-3 bottom-3 left-1.5 w-[2px] bg-[#E5E0D8] sm:left-2"
+            >
+              <div className="exp-timeline-line h-full w-full origin-top bg-[#1E4D40]" />
+            </div>
             {EXPERIENCES.map((exp) => (
               <article
                 key={`${exp.company}-${exp.role}`}
-                className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 sm:p-8 transition-colors duration-200 hover:border-[#1E4D40]/40"
+                className="exp-reveal relative rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 sm:p-8 transition-colors duration-200 hover:border-[#1E4D40]/40"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[22px] top-8 h-3 w-3 rounded-full border-2 border-[#1E4D40] bg-[#FAF8F5] sm:-left-[28px]"
+                />
                 <div className="flex flex-col gap-2 border-b border-[#E5E0D8] pb-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3.5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F0ED] text-[#1E4D40]">

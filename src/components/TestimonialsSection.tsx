@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { Quote } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronDown, Quote } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import type { Testimonial } from "@/types/portfolio";
 
@@ -13,7 +13,10 @@ export function TestimonialsSection({
   testimonials,
 }: TestimonialsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [showAll, setShowAll] = useState(false);
+
   const featured = testimonials.filter((t) => t.featured).slice(0, 3);
+  const displayed = showAll ? testimonials : featured;
 
   useGSAP(
     () => {
@@ -40,7 +43,8 @@ export function TestimonialsSection({
     <section
       id="testimonials"
       ref={sectionRef}
-      className="border-b border-[#E5E0D8] bg-[#FAF8F5] py-20 lg:py-24"
+      data-parallax-section
+      className="relative z-50 border-b border-[#E5E0D8] bg-[#FAF8F5] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -59,10 +63,10 @@ export function TestimonialsSection({
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {featured.map((item) => (
+          {displayed.map((item) => (
             <div
               key={item.id}
-              className="testimonial-card flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6"
+              className="testimonial-card flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 transition-colors duration-200 hover:border-[#1E4D40]/40"
             >
               <div>
                 <Quote className="mb-4 h-5 w-5 text-[#1E4D40]" />
@@ -82,6 +86,27 @@ export function TestimonialsSection({
             </div>
           ))}
         </div>
+
+        {testimonials.length > featured.length && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+            >
+              <span>
+                {showAll
+                  ? "Show Featured Reviews Only"
+                  : `View All ${testimonials.length} Reviews`}
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

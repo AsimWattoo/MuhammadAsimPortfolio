@@ -9,22 +9,28 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { TechStackSection } from "@/components/TechStackSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactFooter } from "@/components/ContactFooter";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { SectionParallax } from "@/components/SectionParallax";
 
 export default function Home() {
   const projects = portfolioData.portfolio as Project[];
   const testimonials = testimonialsData.testimonials as Testimonial[];
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#18181B]">
-      <Navbar />
-      <main>
-        <HeroSection />
-        <ExperienceSection />
-        <ProjectsSection projects={projects} testimonials={testimonials} />
-        <TechStackSection />
-        <TestimonialsSection testimonials={testimonials} />
-      </main>
-      <ContactFooter whatsappNumber={siteConfig.whatsapp.phoneNumber} />
-    </div>
+    <SmoothScrollProvider>
+      <div className="min-h-screen bg-[#FAF8F5] text-[#18181B]">
+        <Navbar />
+        <SectionParallax>
+          <main>
+            <HeroSection />
+            <ExperienceSection />
+            <ProjectsSection projects={projects} testimonials={testimonials} />
+            <TechStackSection />
+            <TestimonialsSection testimonials={testimonials} />
+          </main>
+          <ContactFooter whatsappNumber={siteConfig.whatsapp.phoneNumber} />
+        </SectionParallax>
+      </div>
+    </SmoothScrollProvider>
   );
 }

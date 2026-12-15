@@ -405,7 +405,8 @@ export function TechStackSection() {
     <section
       id="stack"
       ref={sectionRef}
-      className="border-b border-[#E5E0D8] bg-[#F2EFE9]/55 py-20 lg:py-28"
+      data-parallax-section
+      className="relative z-40 border-b border-[#E5E0D8] bg-[#F2EFE9] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="skills-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

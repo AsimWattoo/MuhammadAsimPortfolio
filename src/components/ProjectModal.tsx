@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ExternalLink, Quote, Play, Layers } from "lucide-react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import type { Project, Testimonial } from "@/types/portfolio";
 
 interface ProjectModalProps {
@@ -29,6 +30,23 @@ export function ProjectModal({
     type: "image" | "video";
     src: string;
   } | null>(defaultMedia);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!project || !panelRef.current) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          panelRef.current,
+          { y: 14, scale: 0.97, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "power2.out" }
+        );
+      });
+    },
+    { scope: panelRef, dependencies: [project?.id] }
+  );
 
   useEffect(() => {
     if (!project) return;
@@ -85,6 +103,7 @@ export function ProjectModal({
       aria-label={project.title}
     >
       <div
+        ref={panelRef}
         className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

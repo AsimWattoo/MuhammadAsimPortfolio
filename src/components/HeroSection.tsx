@@ -12,21 +12,68 @@ export function HeroSection() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Initial calm entrance
         gsap.from(".hero-reveal", {
-          y: 18,
+          y: 22,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.8,
           stagger: 0.1,
-          ease: "power2.out",
+          ease: "power3.out",
         });
 
-        gsap.from(".hero-portrait", {
-          scale: 0.98,
+        gsap.from(".hero-portrait-card", {
+          y: 28,
+          scale: 0.97,
           opacity: 0,
-          duration: 0.85,
+          duration: 0.9,
           delay: 0.15,
-          ease: "power2.out",
+          ease: "power3.out",
         });
+
+        // Subtle count-up for key metrics
+        gsap.utils.toArray<HTMLElement>(".hero-count").forEach((el) => {
+          const target = Number(el.dataset.target || "0");
+          const prefix = el.dataset.prefix || "";
+          const suffix = el.dataset.suffix || "";
+          const counter = { val: 0 };
+          gsap.to(counter, {
+            val: target,
+            duration: 1.4,
+            delay: 0.35,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = `${prefix}${Math.round(counter.val)}${suffix}`;
+            },
+          });
+        });
+
+        // Ambient glow and inner portrait parallax
+        gsap.to(".hero-ambient-layer", {
+          yPercent: 22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.fromTo(
+          ".hero-portrait-img",
+          { scale: 1.07, yPercent: -4 },
+          {
+            scale: 1.0,
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
       });
     },
     { scope: heroRef }
@@ -36,12 +83,21 @@ export function HeroSection() {
     <section
       id="intro"
       ref={heroRef}
-      className="border-b border-[#E5E0D8] pt-32 pb-20 lg:pt-40 lg:pb-28"
+      data-parallax-section
+      className="relative z-10 overflow-hidden border-b border-[#E5E0D8] bg-[#FAF8F5] pt-32 pb-20 lg:pt-40 lg:pb-28"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      {/* Ambient Parallax Background Layer */}
+      <div
+        aria-hidden="true"
+        className="hero-ambient-layer pointer-events-none absolute inset-x-0 -top-24 h-[520px] opacity-60"
+      >
+        <div className="mx-auto h-full max-w-5xl rounded-full bg-radial from-[#1E4D40]/[0.08] via-[#1E4D40]/[0.02] to-transparent blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Narrative Column */}
-          <div className="lg:col-span-7">
+          <div className="hero-text-layer lg:col-span-7">
             <p className="hero-reveal font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
               01 — Introduction
             </p>
@@ -69,10 +125,10 @@ export function HeroSection() {
             <div className="hero-reveal mt-9 flex flex-wrap items-center gap-3.5">
               <a
                 href="#experience"
-                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#1E4D40] px-6 py-3 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
+                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#1E4D40] px-6 py-3 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
               >
                 Start the Walkthrough
-                <ArrowDown className="h-4 w-4" />
+                <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
               </a>
 
               <a
@@ -89,18 +145,20 @@ export function HeroSection() {
                 href="https://www.linkedin.com/in/muhammad-asim-wattoo/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-xl px-3 py-3 text-sm font-medium text-[#52525B] transition-colors duration-200 hover:text-[#1E4D40]"
+                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-xl px-3 py-3 text-sm font-medium text-[#52525B] transition-colors duration-200 hover:text-[#1E4D40]"
               >
                 LinkedIn
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            {/* Quiet Key Facts */}
+            {/* Quiet Key Facts with Count-Up */}
             <div className="hero-reveal mt-12 grid grid-cols-3 gap-6 border-t border-[#E5E0D8] pt-8">
               <div>
                 <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
-                  4+ Years
+                  <span className="hero-count" data-target="4" data-suffix="+ Years">
+                    4+ Years
+                  </span>
                 </p>
                 <p className="mt-1 text-xs text-[#52525B]">
                   AI &amp; Full-Stack Delivery
@@ -108,7 +166,14 @@ export function HeroSection() {
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-[#1E4D40] sm:text-3xl">
-                  $400K+
+                  <span
+                    className="hero-count"
+                    data-target="400"
+                    data-prefix="$"
+                    data-suffix="K+"
+                  >
+                    $400K+
+                  </span>
                 </p>
                 <p className="mt-1 text-xs text-[#52525B]">
                   13K+ Orders on AWS
@@ -116,7 +181,9 @@ export function HeroSection() {
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
-                  96% Faster
+                  <span className="hero-count" data-target="96" data-suffix="% Faster">
+                    96% Faster
+                  </span>
                 </p>
                 <p className="mt-1 text-xs text-[#52525B]">
                   ~2h → &lt;5m Report Pipelines
@@ -125,16 +192,16 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Portrait Card */}
+          {/* Right Portrait Card with Inner Image Parallax */}
           <div className="lg:col-span-5">
-            <div className="hero-portrait rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 shadow-sm">
+            <div className="hero-portrait-card rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 shadow-sm">
               <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#F2EFE9]">
                 <Image
                   src="/assets/images/muhammad-asim.jpeg"
                   alt="Portrait of Muhammad Asim, Applied AI Engineer"
                   fill
                   priority
-                  className="object-cover object-top"
+                  className="hero-portrait-img object-cover object-top will-change-transform"
                   sizes="(max-width: 1024px) 100vw, 440px"
                 />
               </div>
