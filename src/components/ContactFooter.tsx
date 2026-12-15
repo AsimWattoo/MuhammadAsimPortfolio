@@ -188,7 +188,13 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
               Muhammad Asim
             </p>
             <p className="font-mono-tech text-xs text-[#52525B]">
-              Applied AI Engineer • B.S. Software Engineering • +92 311 7995371
+              Applied AI Engineer • B.S. Software Engineering •{" "}
+              <a
+                href={`tel:+${cleanPhone}`}
+                className="cursor-pointer underline-offset-4 transition-colors duration-200 hover:text-[#1E4D40] hover:underline"
+              >
+                +92 311 7995371
+              </a>
             </p>
           </div>
 

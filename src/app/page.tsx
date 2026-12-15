@@ -11,6 +11,7 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactFooter } from "@/components/ContactFooter";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { SectionParallax } from "@/components/SectionParallax";
+import { FloatingActions } from "@/components/FloatingActions";
 
 export default function Home() {
   const projects = portfolioData.portfolio as Project[];
@@ -30,6 +31,10 @@ export default function Home() {
           </main>
           <ContactFooter whatsappNumber={siteConfig.whatsapp.phoneNumber} />
         </SectionParallax>
+        <FloatingActions
+          whatsappNumber={siteConfig.whatsapp.phoneNumber}
+          defaultMessage={siteConfig.whatsapp.defaultMessage}
+        />
       </div>
     </SmoothScrollProvider>
   );

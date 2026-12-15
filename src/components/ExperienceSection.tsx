@@ -120,10 +120,10 @@ export function ExperienceSection() {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Timeline with Self-Drawing Progress Line */}
-          <div className="exp-timeline-wrap relative space-y-5 pl-6 sm:pl-8 lg:col-span-8">
+          <div className="exp-timeline-wrap relative space-y-5 pl-7 sm:pl-9 lg:col-span-8">
             <div
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-1.5 w-[2px] bg-[#E5E0D8] sm:left-2"
+              className="absolute top-[38px] bottom-3 left-[10px] w-[2px] -translate-x-1/2 bg-[#E5E0D8] sm:left-[12px]"
             >
               <div className="exp-timeline-line h-full w-full origin-top bg-[#1E4D40]" />
             </div>
@@ -134,7 +134,7 @@ export function ExperienceSection() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[22px] top-8 h-3 w-3 rounded-full border-2 border-[#1E4D40] bg-[#FAF8F5] sm:-left-[28px]"
+                  className="absolute -left-[19px] top-8 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#1E4D40] bg-[#FAF8F5] sm:-left-[25px]"
                 />
                 <div className="flex flex-col gap-2 border-b border-[#E5E0D8] pb-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3.5">

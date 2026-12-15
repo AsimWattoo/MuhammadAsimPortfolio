@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FileText, Menu, X, ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const CHAPTERS = [
   { id: "intro", num: "01", label: "Overview", href: "#intro" },
@@ -13,15 +14,18 @@ const CHAPTERS = [
 
 export function Navbar() {
   const [activeChapter, setActiveChapter] = useState("intro");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      setScrollProgress(Math.min(100, Math.max(0, progress)));
+      const progress =
+        docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
 
       const offsets = CHAPTERS.map((ch) => {
         const el = document.getElementById(ch.id);
@@ -33,21 +37,23 @@ export function Navbar() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
-    <header className="fixed top-3 left-3 right-3 z-40 mx-auto max-w-6xl sm:top-4 sm:left-4 sm:right-4">
+    <header className="fixed top-3 left-3 right-3 z-[70] mx-auto max-w-6xl sm:top-4 sm:left-4 sm:right-4">
       <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/88 shadow-sm backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <a
             href="#intro"
             className="flex items-center gap-3 text-[#18181B] cursor-pointer"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E4D40] font-mono-tech text-xs font-medium text-[#FAF8F5]">
-              MA
-            </span>
+            <BrandLogo className="h-9 w-9 shrink-0" />
             <div className="leading-tight">
               <span className="block font-display text-base font-semibold tracking-tight">
                 Muhammad Asim
@@ -120,8 +126,9 @@ export function Navbar() {
         {/* Calm Reading Progress Line */}
         <div className="h-[2px] w-full bg-[#F2EFE9]">
           <div
-            className="h-full bg-[#1E4D40] transition-[width] duration-150"
-            style={{ width: `${scrollProgress}%` }}
+            ref={progressBarRef}
+            className="h-full w-full origin-left bg-[#1E4D40] will-change-transform"
+            style={{ transform: "scaleX(0)" }}
           />
         </div>
       </div>
