@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Search, PlayCircle, X, ChevronDown } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -12,14 +12,16 @@ interface ProjectsSectionProps {
   testimonials: Testimonial[];
 }
 
-const FEATURED_IDS = new Set([
+const FEATURED_IDS = [
   "authortales",
   "youth-revisited-chatbot",
   "youth-revisited-voice-agent",
   "lab-report-automation",
   "bbpp-voice-receptionist",
   "bbpp-invoice-parsing-automation",
-]);
+];
+
+const MOBILE_FEATURED_COUNT = 3;
 
 const FILTER_GROUPS = [
   { id: "all", label: "All Systems" },
@@ -66,7 +68,16 @@ export function ProjectsSection({
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const isFiltering = activeFilter !== "all" || searchQuery.trim().length > 0;
 
@@ -85,10 +96,11 @@ export function ProjectsSection({
     });
 
     if (!isFiltering && !showAll) {
-      return filtered.filter((p) => FEATURED_IDS.has(p.id));
+      const curated = filtered.filter((p) => FEATURED_IDS.includes(p.id));
+      return isMobile ? curated.slice(0, MOBILE_FEATURED_COUNT) : curated;
     }
     return filtered;
-  }, [projects, activeFilter, searchQuery, isFiltering, showAll]);
+  }, [projects, activeFilter, searchQuery, isFiltering, showAll, isMobile]);
 
   useGSAP(
     () => {
@@ -121,9 +133,9 @@ export function ProjectsSection({
         id="projects"
         ref={sectionRef}
         data-parallax-section
-        className="relative z-30 border-b border-[#E5E0D8] bg-[#FAF8F5] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-28"
+        className="relative z-30 border-b border-[#E5E0D8] bg-[#FAF8F5] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-28"
       >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="projects-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -175,7 +187,7 @@ export function ProjectsSection({
                 key={group.id}
                 type="button"
                 onClick={() => setActiveFilter(group.id)}
-                className={`min-h-[40px] cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`min-h-[44px] cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
                   isActive
                     ? "bg-[#1E4D40] text-[#FAF8F5]"
                     : "border border-[#E5E0D8] bg-[#FFFFFF] text-[#52525B] hover:border-[#1E4D40]/40 hover:text-[#18181B]"
@@ -293,7 +305,7 @@ export function ProjectsSection({
         )}
 
         {/* Calm Expand/Collapse Archive Toggle */}
-        {!isFiltering && projects.length > FEATURED_IDS.size && (
+        {!isFiltering && projects.length > (isMobile ? MOBILE_FEATURED_COUNT : FEATURED_IDS.length) && (
           <div className="mt-10 flex justify-center">
             <button
               type="button"

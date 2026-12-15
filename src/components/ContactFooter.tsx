@@ -96,7 +96,7 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
       id="contact"
       ref={footerRef}
       data-parallax-section
-      className="relative z-[60] overflow-hidden bg-[#FAF8F5] pt-24 pb-12 shadow-[0_-18px_45px_rgba(24,24,27,0.06)] lg:pt-32"
+      className="relative z-[60] overflow-hidden bg-[#FAF8F5] pt-16 pb-10 shadow-[0_-18px_45px_rgba(24,24,27,0.06)] sm:pt-24 sm:pb-12 lg:pt-32"
     >
       {/* Parallax Background Image */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -110,8 +110,8 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/90 via-[#FAF8F5]/72 to-[#FAF8F5]/88" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="footer-reveal-card rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF]/92 p-8 shadow-sm backdrop-blur-md sm:p-12 lg:p-14">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="footer-reveal-card rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF]/92 p-6 shadow-sm backdrop-blur-md sm:p-12 lg:p-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">

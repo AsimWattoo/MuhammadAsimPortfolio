@@ -44,9 +44,9 @@ export function TestimonialsSection({
       id="testimonials"
       ref={sectionRef}
       data-parallax-section
-      className="relative z-50 border-b border-[#E5E0D8] bg-[#FAF8F5] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-24"
+      className="relative z-50 border-b border-[#E5E0D8] bg-[#FAF8F5] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
@@ -62,7 +62,7 @@ export function TestimonialsSection({
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {displayed.map((item) => (
             <div
               key={item.id}

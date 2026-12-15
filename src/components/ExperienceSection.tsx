@@ -100,9 +100,9 @@ export function ExperienceSection() {
       id="experience"
       ref={sectionRef}
       data-parallax-section
-      className="relative z-20 border-b border-[#E5E0D8] bg-[#F2EFE9] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-28"
+      className="relative z-20 border-b border-[#E5E0D8] bg-[#F2EFE9] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
@@ -232,7 +232,7 @@ export function ExperienceSection() {
                 <div>
                   <a
                     href="#projects"
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1E4D40] hover:underline"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1E4D40] hover:underline"
                   >
                     See selected case studies below
                     <ArrowRight className="h-3.5 w-3.5" />

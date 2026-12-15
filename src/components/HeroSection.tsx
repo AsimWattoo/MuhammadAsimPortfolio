@@ -84,7 +84,7 @@ export function HeroSection() {
       id="intro"
       ref={heroRef}
       data-parallax-section
-      className="relative z-10 overflow-hidden border-b border-[#E5E0D8] bg-[#FAF8F5] pt-32 pb-20 lg:pt-40 lg:pb-28"
+      className="relative z-10 overflow-hidden border-b border-[#E5E0D8] bg-[#FAF8F5] pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28"
     >
       {/* Ambient Parallax Background Layer */}
       <div
@@ -94,7 +94,7 @@ export function HeroSection() {
         <div className="mx-auto h-full max-w-5xl rounded-full bg-radial from-[#1E4D40]/[0.08] via-[#1E4D40]/[0.02] to-transparent blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Narrative Column */}
           <div className="hero-text-layer lg:col-span-7">
@@ -102,7 +102,7 @@ export function HeroSection() {
               01 — Introduction
             </p>
 
-            <h1 className="hero-reveal mt-4 font-display text-4xl font-medium leading-[1.12] tracking-tight text-[#18181B] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="hero-reveal mt-4 font-display text-3xl font-medium leading-[1.12] tracking-tight text-[#18181B] sm:text-5xl lg:text-[3.4rem]">
               Applied AI Engineer{" "}
               <span className="italic text-[#1E4D40]">
                 bridging research prototypes
@@ -153,19 +153,19 @@ export function HeroSection() {
             </div>
 
             {/* Quiet Key Facts with Count-Up */}
-            <div className="hero-reveal mt-12 grid grid-cols-3 gap-6 border-t border-[#E5E0D8] pt-8">
+            <div className="hero-reveal mt-10 grid grid-cols-3 gap-3 border-t border-[#E5E0D8] pt-7 sm:mt-12 sm:gap-6 sm:pt-8">
               <div>
-                <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
+                <p className="font-display text-lg font-semibold text-[#18181B] sm:text-2xl lg:text-3xl">
                   <span className="hero-count" data-target="4" data-suffix="+ Years">
                     4+ Years
                   </span>
                 </p>
-                <p className="mt-1 text-xs text-[#52525B]">
+                <p className="mt-1 text-[11px] leading-snug text-[#52525B] sm:text-xs">
                   AI &amp; Full-Stack Delivery
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-semibold text-[#1E4D40] sm:text-3xl">
+                <p className="font-display text-lg font-semibold text-[#1E4D40] sm:text-2xl lg:text-3xl">
                   <span
                     className="hero-count"
                     data-target="400"
@@ -175,17 +175,17 @@ export function HeroSection() {
                     $400K+
                   </span>
                 </p>
-                <p className="mt-1 text-xs text-[#52525B]">
+                <p className="mt-1 text-[11px] leading-snug text-[#52525B] sm:text-xs">
                   13K+ Orders on AWS
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl">
+                <p className="font-display text-lg font-semibold text-[#18181B] sm:text-2xl lg:text-3xl">
                   <span className="hero-count" data-target="96" data-suffix="% Faster">
                     96% Faster
                   </span>
                 </p>
-                <p className="mt-1 text-xs text-[#52525B]">
+                <p className="mt-1 text-[11px] leading-snug text-[#52525B] sm:text-xs">
                   ~2h → &lt;5m Report Pipelines
                 </p>
               </div>
@@ -205,7 +205,7 @@ export function HeroSection() {
                   sizes="(max-width: 1024px) 100vw, 440px"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between px-2 pb-1">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-2 pb-1">
                 <div>
                   <p className="font-display text-lg font-semibold text-[#18181B]">
                     Muhammad Asim

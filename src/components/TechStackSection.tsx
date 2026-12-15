@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   Activity,
   Braces,
+  ChevronDown,
   Cpu,
   FileText,
   PhoneCall,
@@ -351,10 +352,23 @@ export function TechStackSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<SkillCategory>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const isFiltering = activeCategory !== "all" || searchQuery.trim().length > 0;
+  const initialLimit = isMobile ? 6 : 12;
 
   const filteredSkills = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return SKILLS.filter((item) => {
+    const matched = SKILLS.filter((item) => {
       if (activeCategory !== "all" && item.category !== activeCategory) {
         return false;
       }
@@ -364,7 +378,12 @@ export function TechStackSection() {
         item.detail.toLowerCase().includes(q)
       );
     });
-  }, [activeCategory, searchQuery]);
+
+    if (!isFiltering && !showAll) {
+      return matched.slice(0, initialLimit);
+    }
+    return matched;
+  }, [activeCategory, searchQuery, isFiltering, showAll, initialLimit]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<SkillCategory, number> = {
@@ -406,9 +425,9 @@ export function TechStackSection() {
       id="stack"
       ref={sectionRef}
       data-parallax-section
-      className="relative z-40 border-b border-[#E5E0D8] bg-[#F2EFE9] py-20 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] lg:py-28"
+      className="relative z-40 border-b border-[#E5E0D8] bg-[#F2EFE9] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="skills-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
@@ -464,7 +483,7 @@ export function TechStackSection() {
                 aria-selected={isActive}
                 type="button"
                 onClick={() => setActiveCategory(tab.id)}
-                className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
                   isActive
                     ? "bg-[#1E4D40] text-[#FAF8F5]"
                     : "border border-[#E5E0D8] bg-[#FFFFFF] text-[#52525B] hover:border-[#1E4D40]/40 hover:text-[#18181B]"
@@ -534,6 +553,27 @@ export function TechStackSection() {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {!isFiltering && SKILLS.length > initialLimit && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+            >
+              <span>
+                {showAll
+                  ? "Show Fewer Skills"
+                  : `Show All ${SKILLS.length} Skills`}
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
           </div>
         )}
       </div>

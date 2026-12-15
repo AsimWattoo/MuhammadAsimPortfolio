@@ -38,7 +38,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-4 left-4 right-4 z-40 mx-auto max-w-6xl">
+    <header className="fixed top-3 left-3 right-3 z-40 mx-auto max-w-6xl sm:top-4 sm:left-4 sm:right-4">
       <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/88 shadow-sm backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <a
@@ -128,7 +128,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="mt-2 rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/95 p-5 shadow-lg backdrop-blur-md lg:hidden">
+        <div className="mt-2 max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/95 p-5 shadow-lg backdrop-blur-md lg:hidden">
           <div className="flex flex-col gap-2">
             {CHAPTERS.map((chapter) => (
               <a
