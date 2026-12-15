@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, FileText, Globe, Terminal } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 interface HeroSectionProps {
@@ -48,13 +48,6 @@ export function HeroSection({ projectCount }: HeroSectionProps) {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
-            <div className="hero-reveal mb-6 inline-flex items-center gap-2.5 rounded-full border border-[rgba(244,243,238,0.14)] bg-[#0E0F13] px-3.5 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#22B07D] animate-pulse" />
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F4F3EE]">
-                Open to AI Engineer Roles • Remote / Hybrid
-              </span>
-            </div>
-
             <h1 className="hero-reveal font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F4F3EE] sm:text-6xl xl:text-7xl">
               Applied{" "}
               <span className="text-[#C8FF2E]">AI Engineer</span>{" "}
@@ -126,20 +119,9 @@ export function HeroSection({ projectCount }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Dossier Card */}
+          {/* Right Profile Card */}
           <div className="lg:col-span-5">
             <div className="hero-card relative rounded-2xl border border-[rgba(244,243,238,0.12)] bg-[#0E0F13] p-5 shadow-2xl">
-              <div className="mb-4 flex items-center justify-between border-b border-[rgba(244,243,238,0.08)] pb-3">
-                <div className="flex items-center gap-2 font-mono-tech text-xs text-[#9A9891]">
-                  <Terminal className="h-3.5 w-3.5 text-[#C8FF2E]" />
-                  <span>CANDIDATE_PROFILE.JSON</span>
-                </div>
-                <span className="flex items-center gap-1.5 font-mono-tech text-[11px] text-[#22B07D]">
-                  <Globe className="h-3 w-3" />
-                  Remote / Global
-                </span>
-              </div>
-
               <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl border border-[rgba(244,243,238,0.08)] bg-[#14161C]">
                 <Image
                   src="/assets/images/muhammad-asim.jpeg"
