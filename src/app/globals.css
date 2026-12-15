@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #070709;
+  --bg-graphite: #0e0f13;
+  --bg-elevated: #14161c;
+  --text-ivory: #f4f3ee;
+  --text-slate: #9a9891;
+  --accent-lime: #c8ff2e;
+  --accent-emerald: #22b07d;
+  --border-hairline: rgba(244, 243, 238, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--text-ivory);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Subtle architectural grid background */
+.bg-architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 238, 0.035) 1px, transparent 1px);
+}
+
+/* Subtle noise texture overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(244, 243, 238, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #23252e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8ff2e;
 }

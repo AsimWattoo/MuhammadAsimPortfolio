@@ -1,0 +1,41 @@
+{
+  "socials": {
+    "linkedin": "https://www.linkedin.com/company/axontick",
+    "facebook": "https://www.facebook.com/people/Axontick/61551301887057/",
+    "instagram": "https://www.instagram.com/axontick/",
+    "upwork": "https://www.upwork.com/freelancers/~0114d2326f7b276cdd",
+    "crunchbase": "https://www.crunchbase.com/organization/axontick",
+    "github": "https://github.com/axontick",
+    "trustpilot": "https://www.trustpilot.com/review/axontick.com",
+    "clutch": "https://clutch.co/profile/axontick"
+  },
+  "whatsapp": {
+    "phoneNumber": "+923117995371",
+    "defaultMessage": "Hi Muhammad Asim, I saw your AI Engineer portfolio and would like to discuss an engineering role.",
+    "packageMessageTemplate": "Hi, I am interested in {packageName} for £{price}."
+  },
+  "metadata": {
+    "title": "Axontick: Enterprise AI Agents & Autonomous Workflows",
+    "description": "Axontick is a leading AI automation agency helping businesses scale with intelligent AI agents, autonomous workflows, and custom AI systems.",
+    "openGraph": {
+      "title": "Axontick: Enterprise AI Agents & Autonomous Workflows",
+      "description": "Axontick is a leading AI automation agency helping businesses scale with intelligent AI agents, autonomous workflows, and custom AI systems.",
+      "images": [
+        {
+          "url": "/assets/og-image.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Axontick — Business Operations Automation"
+        }
+      ],
+      "locale": "en_GB",
+      "type": "website"
+    }
+  },
+  "location": {
+    "city": "London",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "region": "England"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "technologies": [
+    {
+      "name": "Gemini",
+      "src": "/assets/technologies/gemini-dark.png"
+    },
+    {
+      "name": "JavaScript",
+      "src": "/assets/technologies/javascript.png"
+    },
+    {
+      "name": "Make.com",
+      "src": "/assets/technologies/make-com-dark.png"
+    },
+    {
+      "name": "n8n",
+      "src": "/assets/technologies/n8n-dark.png"
+    },
+    {
+      "name": "Node.js",
+      "src": "/assets/technologies/node js.png"
+    },
+    {
+      "name": "Python",
+      "src": "/assets/technologies/python.png"
+    },
+    {
+      "name": "TypeScript",
+      "src": "/assets/technologies/typescript.png"
+    },
+    {
+      "name": "Vapi.ai",
+      "src": "/assets/technologies/vapi.ai.png"
+    },
+    {
+      "name": "OpenAI",
+      "src": "/assets/technologies/open-ai-dark.png"
+    },
+    {
+      "name": "GoHighLevel",
+      "src": "/assets/technologies/go-high-level.png"
+    },
+    {
+      "name": "Claude AI",
+      "src": "/assets/technologies/claude.png"
+    }
+  ]
+}

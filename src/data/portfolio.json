@@ -1,0 +1,520 @@
+{
+  "portfolio": [
+    {
+      "id": "authortales",
+      "testimonialId": "2",
+      "title": "AuthorTales",
+      "category": "Platform",
+      "tags": [
+        "Website",
+        "Content"
+      ],
+      "description": "An innovative platform enabling users to author their own books effortlessly. Users can define custom characters and utilize Google/Nano-Banana AI to generate professional book covers. The system generates a complete 200-page book in approximately 60 minutes, offering options for digital download or physical shipping as a hardcopy gift.",
+      "image": "/assets/projects/authortales/image-1.png",
+      "tools": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "market": "Creative Arts",
+      "images": [
+        "/assets/projects/authortales/image-1.png",
+        "/assets/projects/authortales/image-2.png",
+        "/assets/projects/authortales/image-3.png",
+        "/assets/projects/authortales/image-4.png",
+        "/assets/projects/authortales/image-5.png",
+        "/assets/projects/authortales/image-6.png",
+        "/assets/projects/authortales/image-7.png",
+        "/assets/projects/authortales/image-8.png"
+      ],
+      "videos": [
+        "/assets/projects/authortales/video.mp4"
+      ]
+    },
+    {
+      "id": "magictales",
+      "testimonialId": "2",
+      "title": "MagicTales",
+      "category": "Platform",
+      "tags": [
+        "Website",
+        "Content"
+      ],
+      "description": "A specialized story creation platform for children's books. It features consistent character generation, allowing a single character to appear seamlessly across the book cover and internal scenes. Users can create their stories, download the digital version, or order a professionally printed copy.",
+      "image": "/assets/projects/magictales/image-1.png",
+      "tools": [
+        "React",
+        "Firebase",
+        "Tailwind CSS"
+      ],
+      "market": "Creative Arts",
+      "images": [
+        "/assets/projects/magictales/image-1.png",
+        "/assets/projects/magictales/image-2.png",
+        "/assets/projects/magictales/image-3.png",
+        "/assets/projects/magictales/image-4.png",
+        "/assets/projects/magictales/image-5.png",
+        "/assets/projects/magictales/image-6.png",
+        "/assets/projects/magictales/image-7.png",
+        "/assets/projects/magictales/image-8.png"
+      ],
+      "videos": [
+        "/assets/projects/magictales/video.mp4"
+      ]
+    },
+    {
+      "id": "youth-revisited-chatbot",
+      "testimonialId": "3",
+      "title": "Omni Channel Chatbot for Pathology Clinic",
+      "category": "Chatbot",
+      "tags": [
+        "Chatbot",
+        "AI",
+        "Automation"
+      ],
+      "description": "A sophisticated AI-driven support assistant engineered to deliver instant, accurate responses by leveraging semantic search across internal knowledge bases. This solution automates complex queries, extracts insights from PDF reports, and provides on-demand detailed analysis, significantly reducing support response times and enhancing user satisfaction.",
+      "image": "/assets/projects/youth-revisited-chatbot/cover.png",
+      "tools": [
+        "n8n",
+        "OpenAI",
+        "Whatsapp",
+        "Twilio",
+        "API Integration",
+        "LLM",
+        "Structured Output"
+      ],
+      "market": "Healthcare",
+      "feedback": {
+        "clientName": "K. Pungi",
+        "role": "Founder Youth Revisited",
+        "comment": "Outstanding Service from Mohammed! We are incredibly grateful for the exceptional work that Mohammed has provided in our AI initiatives. From the very beginning, he has been not only highly skilled but also wonderfully friendly and approachable. His willingness to assist and provide guidance has played a pivotal role in our company's growth. Mohammed's expertise in AI has helped us navigate challenges and seize new opportunities, leading to significant improvements in our operations. His commitment to excellence and collaborative spirit make him a joy to work with. We look forward to continuing our partnership and hope to engage him for more projects in the future. Thank you, Mohammed, for being such a valuable asset to our team!"
+      },
+      "images": [
+        "/assets/projects/youth-revisited-chatbot/Step 1.png",
+        "/assets/projects/youth-revisited-chatbot/Step 2.1.png",
+        "/assets/projects/youth-revisited-chatbot/Step 2.2.png",
+        "/assets/projects/youth-revisited-chatbot/Step 3.png",
+        "/assets/projects/youth-revisited-chatbot/Step 4.png",
+        "/assets/projects/youth-revisited-chatbot/Step 5.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "youth-revisited-voice-agent",
+      "testimonialId": "3",
+      "title": "24/7 AI Healthcare Receptionist for Pathology Clinic",
+      "category": "Voice Automation",
+      "tags": [
+        "Voice",
+        "AI",
+        "Automation"
+      ],
+      "description": "An intelligent voice automation system that acts as a 24/7 virtual receptionist. It seamlessly handles incoming calls, qualifies leads by capturing essential customer details, and resolves common inquiries instantly, ensuring no opportunity is missed while freeing up staff for high-value interactions.",
+      "image": "/assets/projects/youth-revisited-voice-agent/cover.png",
+      "tools": [
+        "Vapi.ai",
+        "n8n",
+        "Voice Agent",
+        "Twilio"
+      ],
+      "market": "Healthcare",
+      "images": [],
+      "videos": [
+        "/assets/projects/youth-revisited-voice-agent/video.mp4"
+      ]
+    },
+    {
+      "id": "bbpp-voice-receptionist",
+      "testimonialId": "11",
+      "title": "24/7 AI Voice Agent for Pest Control Business",
+      "category": "Voice Automation",
+      "tags": [
+        "Voice",
+        "AI",
+        "Automation"
+      ],
+      "description": "A streamlined voice AI solution designed to capture and route lead information efficiently. It engages callers to gather critical inquiry details and instantly notifies administrators via SMS, ensuring rapid human follow-up and improved lead conversion rates.",
+      "image": "/assets/projects/bbpp-voice-receptionist/cover.png",
+      "tools": [
+        "n8n",
+        "Vapi.ai",
+        "Twilio"
+      ],
+      "market": "Pest Control",
+      "feedback": {
+        "clientName": "Muhammad Amjad",
+        "role": "CEO, BBPP Canada",
+        "comment": "It helped us save time and generated increased revenue for our business."
+      },
+      "images": [],
+      "videos": [
+        "/assets/projects/bbpp-voice-receptionist/BBPP Voice Agent.mp4"
+      ]
+    },
+    {
+      "id": "lab-report-automation",
+      "testimonialId": "3",
+      "title": "Lab Explanation Report Automation for Pathology Clinic",
+      "category": "Process Automation",
+      "tags": [
+        "Automation",
+        "Workflow"
+      ],
+      "description": "A patient-centric reporting automation that transforms complex medical lab data into easy-to-understand visual insights. Using advanced AI to parse and analyze test results, it generates comprehensive PDF reports with clear explanations and charts, empowering patients to better understand their health metrics.",
+      "image": "/assets/projects/lab-report-automation/cover.png",
+      "tools": [
+        "n8n",
+        "OpenAI",
+        "Gotenberg",
+        "PDF Extraction",
+        "PDF Generation"
+      ],
+      "market": "Healthcare",
+      "images": [
+        "/assets/projects/lab-report-automation/step-1.png",
+        "/assets/projects/lab-report-automation/step-2.png",
+        "/assets/projects/lab-report-automation/step-3.png",
+        "/assets/projects/lab-report-automation/step-4.png",
+        "/assets/projects/lab-report-automation/step-5.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "job-post-automation",
+      "title": "Job Ranking & Proposal Generation Automation",
+      "category": "Process Automation",
+      "tags": [
+        "Automation",
+        "Workflow"
+      ],
+      "description": "A strategic recruitment tool that automates the job application process. It intelligently filters and ranks job opportunities based on specific criteria and generates tailored, high-quality proposals using AI, significantly increasing application volume and relevance.",
+      "image": "/assets/projects/job-post-automation/cover.png",
+      "tools": [
+        "n8n",
+        "Gemini",
+        "Discord"
+      ],
+      "market": "Management",
+      "images": [
+        "/assets/projects/job-post-automation/step-1.png",
+        "/assets/projects/job-post-automation/step-2.png",
+        "/assets/projects/job-post-automation/step-3.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "photonbrains_website",
+      "testimonialId": "1",
+      "title": "PhotonBrains",
+      "category": "Business Website",
+      "tags": [
+        "Website",
+        "Development"
+      ],
+      "description": "A dynamic, bilingual corporate website designed to showcase business solutions and services with impact. Featuring a fully customizable CMS, it allows for effortless management of content in both English and German, ensuring a consistent and professional brand presence across global markets.",
+      "video": "/assets/projects/photonbrains/Website.mp4",
+      "tools": [
+        "React",
+        "Node.js",
+        "Google Workspace",
+        "Figma",
+        "MongoDB",
+        "Express js"
+      ],
+      "market": "Information Technology",
+      "images": [
+        "/assets/projects/photonbrains/Website/Image-1.png",
+        "/assets/projects/photonbrains/Website/Image-2.png",
+        "/assets/projects/photonbrains/Website/Image-3.png",
+        "/assets/projects/photonbrains/Website/Image-4.png",
+        "/assets/projects/photonbrains/Website/Image-5.png",
+        "/assets/projects/photonbrains/Website/Image-6.png",
+        "/assets/projects/photonbrains/Website/Image-7.png",
+        "/assets/projects/photonbrains/Website/Image-8.png",
+        "/assets/projects/photonbrains/Website/Image-9.png"
+      ],
+      "link": "https://www.photonbrains.com",
+      "videos": []
+    },
+    {
+      "id": "photonbrains_cms",
+      "testimonialId": "1",
+      "title": "PhotonBrains CMS",
+      "category": "CMS",
+      "tags": [
+        "Website",
+        "CMS",
+        "Development"
+      ],
+      "description": "A powerful headless CMS built for agility and scale. It empowers marketing teams to manage bilingual content with ease, featuring AI-assisted writing, advanced SEO controls, and automated translation workflows. This system grants non-technical users full autonomy over digital content, streamlining publishing cycles and maintaining brand consistency.",
+      "video": "/assets/projects/photonbrains/Admin Panel.mp4",
+      "tools": [
+        "React",
+        "Node.js",
+        "Google Workspace",
+        "Figma",
+        "MongoDB",
+        "Express js"
+      ],
+      "market": "Information Technology",
+      "images": [
+        "/assets/projects/photonbrains/Admin Panel/Image-1.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-2.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-3.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-4.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-5.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-6.png",
+        "/assets/projects/photonbrains/Admin Panel/Image-7.png"
+      ],
+      "link": "https://www.photonbrains.com",
+      "videos": []
+    },
+    {
+      "id": "unitflix",
+      "testimonialId": "5",
+      "title": "Unitflix Website",
+      "category": "Listing Website",
+      "tags": [
+        "Website",
+        "Development"
+      ],
+      "description": "A premier real estate platform designed to connect buyers with properties seamlessly. It features detailed project showcases, a user-submission portal for property listings with admin moderation, and an AI-enhanced blog section, creating a comprehensive ecosystem for real estate engagement.",
+      "video": "/assets/projects/unitflix/Website.mp4",
+      "tools": [
+        "React",
+        "Node.js",
+        "Next.js",
+        "Google Workspace",
+        "Figma",
+        "MongoDB",
+        "Express js",
+        "CKEditor5"
+      ],
+      "market": "Real Estate",
+      "images": [
+        "/assets/projects/unitflix/Website/Image-1.png",
+        "/assets/projects/unitflix/Website/Image-2.png",
+        "/assets/projects/unitflix/Website/Image-3.png",
+        "/assets/projects/unitflix/Website/Image-4.png",
+        "/assets/projects/unitflix/Website/Image-5.png",
+        "/assets/projects/unitflix/Website/Image-6.png",
+        "/assets/projects/unitflix/Website/Image-7.png",
+        "/assets/projects/unitflix/Website/Image-8.png",
+        "/assets/projects/unitflix/Website/Image-9.png",
+        "/assets/projects/unitflix/Website/Image-10.png"
+      ],
+      "link": "https://www.unitflix.com",
+      "videos": []
+    },
+    {
+      "id": "bbpp-customer-follow-up",
+      "testimonialId": "11",
+      "title": "Customer Follow Up Automation for Pest Control Business",
+      "category": "Customer Followup",
+      "tags": [
+        "Automation",
+        "Customer Service"
+      ],
+      "description": "A comprehensive customer retention workflow that automates personalized follow-ups and service renewal notifications. By integrating data from Google Sheets and Drive with Twilio's messaging services, this system ensures timely, personalized communication with customers, boosting engagement and driving recurring revenue through proactive service reminders.",
+      "image": "/assets/projects/bbpp-customer-follow-up/cover.png",
+      "tools": [
+        "n8n",
+        "Twilio",
+        "Google Workspace",
+        "Google Sheets"
+      ],
+      "market": "Pest Control",
+      "feedback": {
+        "clientName": "Muhammad Amjad",
+        "role": "CEO, BBPP Canada",
+        "comment": "It helped us save time and generated increased revenue for our business."
+      },
+      "images": [
+        "/assets/projects/bbpp-customer-follow-up/Step 1.png",
+        "/assets/projects/bbpp-customer-follow-up/Step 2.png",
+        "/assets/projects/bbpp-customer-follow-up/Step 3.png",
+        "/assets/projects/bbpp-customer-follow-up/Step 4.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "youth-revisited-chatbot-content-preparation",
+      "testimonialId": "3",
+      "title": "Knowledge Base Preparation Automation for Pathology Clinic",
+      "category": "Scrapping & Automation",
+      "tags": [
+        "Automation",
+        "Scraping"
+      ],
+      "description": "An automated knowledge ingestion pipeline that transforms raw web content into structured, AI-ready data. This workflow scrapes, cleans, and chunks website content for vector storage, ensuring the chatbot always has access to the most current and relevant information for accurate user assistance.",
+      "image": "/assets/projects/youth-revisited-chatbot-content-preparation/cover.png",
+      "tools": [
+        "n8n",
+        "OpenAI",
+        "Pinecone",
+        "Vector Embedding",
+        "MySql"
+      ],
+      "market": "Healthcare",
+      "images": [
+        "/assets/projects/youth-revisited-chatbot-content-preparation/Step 1.png",
+        "/assets/projects/youth-revisited-chatbot-content-preparation/Step 2.png",
+        "/assets/projects/youth-revisited-chatbot-content-preparation/Step 3.png",
+        "/assets/projects/youth-revisited-chatbot-content-preparation/Step 4.png",
+        "/assets/projects/youth-revisited-chatbot-content-preparation/Step 5.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "bbpp-invoice-parsing-automation",
+      "testimonialId": "11",
+      "title": "Invoice Parsing Automation for Pest Control Business",
+      "category": "Data Entry & Parsing",
+      "tags": [
+        "Automation",
+        "Data Entry"
+      ],
+      "description": "An automated financial data processing solution that digitizes invoice management. Utilizing AWS Textract, it extracts key data points from invoice images with high precision and organizes them into Google Sheets, streamlining accounting workflows and minimizing manual data entry errors.",
+      "image": "/assets/projects/bbpp-invoice-parsing/cover.png",
+      "tools": [
+        "n8n",
+        "Google Sheets",
+        "Google Drive",
+        "Google Workspace",
+        "AWS Textract"
+      ],
+      "market": "Pest Control",
+      "feedback": {
+        "clientName": "Muhammad Amjad",
+        "role": "CEO, BBPP Canada",
+        "comment": "It helped us save time and generated increased revenue for our business."
+      },
+      "images": [
+        "/assets/projects/bbpp-invoice-parsing/Step 1.png",
+        "/assets/projects/bbpp-invoice-parsing/Step 2.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "youth-revisited-sitemap-scrapper",
+      "testimonialId": "3",
+      "title": "Sitemap Scrapping Automation for Pathology Clinic",
+      "category": "Scrapping & Automation",
+      "tags": [
+        "Automation",
+        "Scraping"
+      ],
+      "description": "A robust web crawling utility that automatically maps website structures to generate comprehensive sitemaps. It efficiently discovers and catalogues new URLs, creating a dynamic foundation for content scraping and SEO optimization strategies.",
+      "image": "/assets/projects/youth-revisited-sitemap-scrapper/cover.png",
+      "tools": [
+        "n8n",
+        "Scrapping",
+        "MySql"
+      ],
+      "market": "Healthcare",
+      "images": [
+        "/assets/projects/youth-revisited-sitemap-scrapper/Step 1.png",
+        "/assets/projects/youth-revisited-sitemap-scrapper/Step 2.png",
+        "/assets/projects/youth-revisited-sitemap-scrapper/Step 3.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "email-summarization-automation",
+      "title": "Email Prioritization & Summary Generation Automation",
+      "category": "Email Automation",
+      "tags": [
+        "Automation",
+        "Email"
+      ],
+      "description": "An intelligent email triage assistant that helps teams stay on top of critical communications. It automatically identifies high-priority emails, generates concise AI-powered summaries, and delivers them directly to Discord, enabling faster decision-making and reduced inbox clutter.",
+      "image": "/assets/projects/email-summarization/cover.png",
+      "tools": [
+        "n8n",
+        "Gmail",
+        "Discord",
+        "Gemini"
+      ],
+      "market": "Management",
+      "images": [
+        "/assets/projects/email-summarization/step-1.png",
+        "/assets/projects/email-summarization/step-2.png",
+        "/assets/projects/email-summarization/step-3.png"
+      ],
+      "videos": []
+    },
+    {
+      "id": "tradingprozess",
+      "testimonialId": "7",
+      "title": "Trading Prozess",
+      "category": "Trade Analysis Website",
+      "tags": [
+        "Website",
+        "Development",
+        "Trading"
+      ],
+      "description": "An advanced trade journaling and analysis platform engineered for serious traders. It aggregates data from multiple trading platforms (ATAS, Ninja Trader, MT5) to provide deep insights into performance. With features for tagging, strategy grouping, and playbook tracking, it helps traders identify patterns and refine strategies for consistent profitability.",
+      "video": "/assets/projects/tradingprozess/Website.mp4",
+      "tools": [
+        "React",
+        "Node.js",
+        "Resend",
+        "Figma",
+        "MongoDB",
+        "Express js",
+        "MT4/MT5",
+        "ATAS",
+        "Ninja Trader",
+        "Sockets.io"
+      ],
+      "market": "Trading",
+      "images": [
+        "/assets/projects/tradingprozess/Website/Image-1.png",
+        "/assets/projects/tradingprozess/Website/Image-2.png",
+        "/assets/projects/tradingprozess/Website/Image-3.png",
+        "/assets/projects/tradingprozess/Website/Image-4.png",
+        "/assets/projects/tradingprozess/Website/Image-5.png",
+        "/assets/projects/tradingprozess/Website/Image-6.png",
+        "/assets/projects/tradingprozess/Website/Image-7.png",
+        "/assets/projects/tradingprozess/Website/Image-8.png",
+        "/assets/projects/tradingprozess/Website/Image-9.png",
+        "/assets/projects/tradingprozess/Website/Image-10.png"
+      ],
+      "link": "https://www.tradingprozess.com",
+      "videos": []
+    },
+    {
+      "id": "photonminds_website",
+      "testimonialId": "1",
+      "title": "PhotonMinds",
+      "category": "Business Website",
+      "tags": [
+        "Website",
+        "Development"
+      ],
+      "description": "A cutting-edge corporate website for PhotonMinds, focused on delivering high-impact business solutions and digital transformation strategies.",
+      "image": "/assets/projects/photonminds/Website/image-1.png",
+      "tools": [
+        "React",
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "market": "Information Technology",
+      "images": [
+        "/assets/projects/photonminds/Website/image-1.png",
+        "/assets/projects/photonminds/Website/image-2.png",
+        "/assets/projects/photonminds/Website/image-3.png",
+        "/assets/projects/photonminds/Website/image-4.png",
+        "/assets/projects/photonminds/Website/image-5.png",
+        "/assets/projects/photonminds/Website/image-6.png",
+        "/assets/projects/photonminds/Website/image-7.png",
+        "/assets/projects/photonminds/Website/image-8.png",
+        "/assets/projects/photonminds/Website/image-9.png",
+        "/assets/projects/photonminds/Website/image-10.png"
+      ],
+      "videos": [
+        "/assets/projects/photonminds/video.mp4"
+      ]
+    }
+  ]
+}

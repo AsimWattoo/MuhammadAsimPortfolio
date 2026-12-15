@@ -1,0 +1,122 @@
+{
+  "testimonials": [
+    {
+      "id": "12",
+      "name": "Muhammad Watto",
+      "role": "BBPP Canada",
+      "content": "We brought Asim and the Axontick team back to extend our existing system with a new website portal, and the experience was just as smooth as our first project. They seamlessly connected the new portal to our daily field operations—handling job scheduling and invoicing in a fast, easy-to-use interface that works even offline. Clear communication throughout and another big time-saver for our team.",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "trustpilotUrl": "https://www.trustpilot.com/reviews/6b177a77a2d1721e4f2c1c33",
+      "projectIds": ["bbpp-voice-receptionist", "bbpp-customer-follow-up", "bbpp-invoice-parsing-automation"]
+    },
+    {
+      "id": "11",
+      "name": "Muhammad Amjad",
+      "role": "Managing Director, BBPP Canada",
+      "content": "Bringing Axontick on board at bbpp Canada was the best move we made. Their 24/7 AI voice receptionist is incredible—it actively gathers caller info and updates our systems with new leads via Twilio instantly. They also killed our manual data entry with an automated invoice parser using AWS Textract to pull data from Google Drive straight into Sheets. Add in the automated Twilio customer follow-ups and a flawless offline-ready invoice generator website, and our workflow is completely modernized. If you need serious AI automation muscle, Axontick is the real deal.",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "projectIds": ["bbpp-voice-receptionist", "bbpp-customer-follow-up", "bbpp-invoice-parsing-automation"]
+    },
+    {
+      "id": "1",
+      "name": "Faizan Faiz",
+      "role": "CEO, Photon Brains",
+      "content": "Asim's contribution to our website rebranding project was exceptional. His expertise truly stood out throughout the entire process. Not only did he demonstrate a profound understanding of web development, but his keen eye for design also played a pivotal role in bringing our brand vision to life. From the outset, Asim approached the project with professionalism, dedication, and genuine enthusiasm for our rebranding objectives. He consistently offered proactive and innovative solutions, remained responsive to our feedback, and ensured that every detail was executed flawlessly. I endorse Asim to anyone in search of a skilled and dependable Full Stack Website Developer. His commitment to excellence and ability to deliver outstanding results make him an invaluable asset to any project.",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "projectIds": ["photonbrains_website", "photonbrains_cms", "photonminds_website"]
+    },
+    {
+      "id": "2",
+      "name": "Experion Enterprises",
+      "role": "N/A",
+      "content": "Great support through project, always available for any questions, Muhammad played a key part to our success, very experienced and offered excellent suggestions for improvements. Went above and beyond. Great problem-solver with excellent attention to detail. Communicated clearly, hit every deadline, and offered smart suggestions that improved the final product. Would hire again and again.",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "projectIds": [
+        "authortales",
+        "magictales"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Youth Revisited",
+      "role": "N/A",
+      "content": "Outstanding Service from Mohammed! We are incredibly grateful for the exceptional work that Mohammed has provided in our AI initiatives. From the very beginning, he has been not only highly skilled but also wonderfully friendly and approachable. His willingness to assist and provide guidance has played a pivotal role in our company's growth. Mohammed's expertise in AI has helped us navigate challenges and seize new opportunities, leading to significant improvements in our operations. His commitment to excellence and collaborative spirit make him a joy to work with. We look forward to continuing our partnership and hope to engage him for more projects in the future. Thank you, Mohammed, for being such a valuable asset to our team!",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "projectIds": [
+        "youth-revisited-chatbot",
+        "youth-revisited-voice-agent",
+        "youth-revisited-chatbot-content-preparation",
+        "youth-revisited-sitemap-scrapper",
+        "lab-report-automation"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Muhammad Ilyas",
+      "role": "CEO, Unitflix",
+      "content": "Great experience with Asim, he is a good talented professional and understands the requirements and deliver it with exceptionally good quality. I strongly believe the same quality and efficiency for my next orders.",
+      "rating": 5,
+      "image": "",
+      "featured": true,
+      "projectIds": [
+        "unitflix"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Ahmad",
+      "role": "N/A",
+      "content": "Great developer, very punctual, and will definitely look to hire again",
+      "rating": 5,
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "7",
+      "name": "Selahttin",
+      "role": "Founder, TradingProzess",
+      "content": "Great job, we are continuing with the next milestones 👏🏻",
+      "rating": 5,
+      "image": "",
+      "featured": false,
+      "projectIds": ["tradingprozess"]
+    },
+    {
+      "id": "8",
+      "name": "Matti Orava",
+      "role": "N/A",
+      "content": "Amazing job again, not first time buying from him.",
+      "rating": 5,
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "9",
+      "name": "Gaurav Rekhi",
+      "role": "Founder, HighendCare",
+      "content": "Fantastic will do many more projects with Asim and his team.",
+      "rating": 5,
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "10",
+      "name": "John",
+      "role": "N/A",
+      "content": "Fast delivery. Project works perfectly thank you!",
+      "rating": 5,
+      "image": "",
+      "featured": false
+    }
+  ]
+}
