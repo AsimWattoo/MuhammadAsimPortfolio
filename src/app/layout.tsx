@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -61,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${jakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#FAF8F5] text-[#18181B] font-sans selection:bg-[#1E4D40] selection:text-[#FAF8F5]">
         {children}

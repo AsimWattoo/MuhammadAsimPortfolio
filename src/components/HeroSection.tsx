@@ -84,7 +84,7 @@ export function HeroSection() {
       id="intro"
       ref={heroRef}
       data-parallax-section
-      className="relative z-10 overflow-hidden border-b border-[#E5E0D8] bg-[#FAF8F5] pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28"
+      className="relative z-10 overflow-hidden bg-[#FAF8F5] pt-28 pb-20 sm:pt-32 sm:pb-28 lg:pt-40 lg:pb-36"
     >
       {/* Ambient Parallax Background Layer */}
       <div
@@ -102,9 +102,9 @@ export function HeroSection() {
               01 — Introduction
             </p>
 
-            <h1 className="hero-reveal mt-4 font-display text-3xl font-medium leading-[1.12] tracking-tight text-[#18181B] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="hero-reveal mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-[#18181B] sm:text-5xl lg:text-[3.4rem]">
               Applied AI Engineer{" "}
-              <span className="italic text-[#1E4D40]">
+              <span className="text-[#1E4D40]">
                 bridging research prototypes
               </span>{" "}
               and reliable production systems.
@@ -125,7 +125,7 @@ export function HeroSection() {
             <div className="hero-reveal mt-9 flex flex-wrap items-center gap-3.5">
               <a
                 href="#experience"
-                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#1E4D40] px-6 py-3 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
+                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#1E4D40] px-6 py-3 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
               >
                 Start the Walkthrough
                 <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
@@ -135,7 +135,7 @@ export function HeroSection() {
                 href="/Muhammad-Asim-AI-Engineer-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-5 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-[#E5E0D8] bg-[#FFFFFF] px-5 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
               >
                 <FileText className="h-4 w-4" />
                 Read Resume (PDF)
@@ -145,7 +145,7 @@ export function HeroSection() {
                 href="https://www.linkedin.com/in/muhammad-asim-wattoo/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-xl px-3 py-3 text-sm font-medium text-[#52525B] transition-colors duration-200 hover:text-[#1E4D40]"
+                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-full px-3 py-3 text-sm font-medium text-[#52525B] transition-colors duration-200 hover:text-[#1E4D40]"
               >
                 LinkedIn
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -193,9 +193,13 @@ export function HeroSection() {
           </div>
 
           {/* Right Portrait Card with Inner Image Parallax */}
-          <div className="lg:col-span-5">
-            <div className="hero-portrait-card rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 shadow-sm">
-              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#F2EFE9]">
+          <div className="relative lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-br from-[#1E4D40]/[0.07] via-transparent to-[#E5E0D8]/40 blur-sm"
+            />
+            <div className="hero-portrait-card rounded-[2.25rem] border border-[#E5E0D8] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-[1.65rem] bg-[#F2EFE9]">
                 <Image
                   src="/assets/images/muhammad-asim.jpeg"
                   alt="Portrait of Muhammad Asim, Applied AI Engineer"
@@ -214,7 +218,7 @@ export function HeroSection() {
                     B.S. Software Engineering • COMSATS
                   </p>
                 </div>
-                <span className="rounded-lg bg-[#E7F0ED] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#1E4D40]">
+                <span className="rounded-full bg-[#E7F0ED] px-3 py-1 font-mono-tech text-[11px] font-medium text-[#1E4D40]">
                   Python · TS · AWS
                 </span>
               </div>

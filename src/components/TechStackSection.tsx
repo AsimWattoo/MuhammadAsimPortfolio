@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { SectionCurve } from "@/components/SectionCurve";
 
 type SkillCategory =
   | "all"
@@ -366,7 +367,7 @@ export function TechStackSection() {
   const isFiltering = activeCategory !== "all" || searchQuery.trim().length > 0;
   const initialLimit = isMobile ? 6 : 12;
 
-  const filteredSkills = useMemo(() => {
+  const { primarySkills, extraSkills } = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const matched = SKILLS.filter((item) => {
       if (activeCategory !== "all" && item.category !== activeCategory) {
@@ -379,11 +380,14 @@ export function TechStackSection() {
       );
     });
 
-    if (!isFiltering && !showAll) {
-      return matched.slice(0, initialLimit);
+    if (isFiltering) {
+      return { primarySkills: matched, extraSkills: [] as typeof SKILLS };
     }
-    return matched;
-  }, [activeCategory, searchQuery, isFiltering, showAll, initialLimit]);
+    return {
+      primarySkills: matched.slice(0, initialLimit),
+      extraSkills: matched.slice(initialLimit),
+    };
+  }, [activeCategory, searchQuery, isFiltering, initialLimit]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<SkillCategory, number> = {
@@ -425,15 +429,16 @@ export function TechStackSection() {
       id="stack"
       ref={sectionRef}
       data-parallax-section
-      className="relative z-40 border-b border-[#E5E0D8] bg-[#F2EFE9] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-28"
+      className="relative z-40 bg-[#F2EFE9] pt-14 pb-24 sm:pt-20 sm:pb-32 lg:pt-28 lg:pb-40"
     >
+      <SectionCurve fill="#F2EFE9" variant="right-sweep" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="skills-header mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
               04 — Technical Craft
             </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#18181B] sm:text-4xl">
               Skills, Tools &amp; Technologies
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#52525B]">
@@ -453,7 +458,7 @@ export function TechStackSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search AWS, MCP, RAG, Python..."
-              className="min-h-[44px] w-full rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] py-2.5 pl-10 pr-9 text-sm text-[#18181B] placeholder:text-[#52525B]/70 focus:border-[#1E4D40] focus:outline-none"
+              className="min-h-[44px] w-full rounded-full border border-[#E5E0D8] bg-[#FFFFFF] py-2.5 pl-10 pr-9 text-sm text-[#18181B] placeholder:text-[#52525B]/70 focus:border-[#1E4D40] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -483,7 +488,7 @@ export function TechStackSection() {
                 aria-selected={isActive}
                 type="button"
                 onClick={() => setActiveCategory(tab.id)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 ${
                   isActive
                     ? "bg-[#1E4D40] text-[#FAF8F5]"
                     : "border border-[#E5E0D8] bg-[#FFFFFF] text-[#52525B] hover:border-[#1E4D40]/40 hover:text-[#18181B]"
@@ -503,8 +508,8 @@ export function TechStackSection() {
         </div>
 
         {/* Cohesive Filterable Grid */}
-        {filteredSkills.length === 0 ? (
-          <div className="rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-10 text-center">
+        {primarySkills.length === 0 ? (
+          <div className="rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-10 text-center">
             <p className="font-display text-lg font-medium text-[#18181B]">
               No matching skills found
             </p>
@@ -514,46 +519,96 @@ export function TechStackSection() {
                 setActiveCategory("all");
                 setSearchQuery("");
               }}
-              className="mt-4 min-h-[44px] cursor-pointer rounded-xl border border-[#E5E0D8] px-4 py-2 text-xs font-medium text-[#1E4D40] hover:bg-[#FAF8F5]"
+              className="mt-4 min-h-[44px] cursor-pointer rounded-full border border-[#E5E0D8] px-4 py-2 text-xs font-medium text-[#1E4D40] hover:bg-[#FAF8F5]"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {filteredSkills.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.name}
-                  className="flex items-center gap-3.5 rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 transition-colors duration-200 hover:border-[#1E4D40]/40"
-                >
-                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#FAF8F5]">
-                    {item.logoSrc ? (
-                      <Image
-                        src={item.logoSrc}
-                        alt={item.name}
-                        fill
-                        className="object-contain p-1.5"
-                        sizes="40px"
-                      />
-                    ) : Icon ? (
-                      <Icon className="h-4 w-4 text-[#1E4D40]" />
-                    ) : null}
-                  </div>
+          <>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {primarySkills.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.name}
+                    className="flex items-center gap-3.5 rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 transition-colors duration-200 hover:border-[#1E4D40]/40"
+                  >
+                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#FAF8F5]">
+                      {item.logoSrc ? (
+                        <Image
+                          src={item.logoSrc}
+                          alt={item.name}
+                          fill
+                          className="object-contain p-1.5"
+                          sizes="40px"
+                        />
+                      ) : Icon ? (
+                        <Icon className="h-4 w-4 text-[#1E4D40]" />
+                      ) : null}
+                    </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#18181B]">
-                      {item.name}
-                    </p>
-                    <p className="truncate text-xs text-[#52525B]">
-                      {item.detail}
-                    </p>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#18181B]">
+                        {item.name}
+                      </p>
+                      <p className="truncate text-xs text-[#52525B]">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {!isFiltering && extraSkills.length > 0 && (
+              <div
+                aria-hidden={!showAll}
+                className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  showAll
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "pointer-events-none grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="grid grid-cols-1 gap-3.5 pt-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    {extraSkills.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <div
+                          key={item.name}
+                          className="flex items-center gap-3.5 rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-4 transition-colors duration-200 hover:border-[#1E4D40]/40"
+                        >
+                          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#FAF8F5]">
+                            {item.logoSrc ? (
+                              <Image
+                                src={item.logoSrc}
+                                alt={item.name}
+                                fill
+                                className="object-contain p-1.5"
+                                sizes="40px"
+                              />
+                            ) : Icon ? (
+                              <Icon className="h-4 w-4 text-[#1E4D40]" />
+                            ) : null}
+                          </div>
+
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-[#18181B]">
+                              {item.name}
+                            </p>
+                            <p className="truncate text-xs text-[#52525B]">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            )}
+          </>
         )}
 
         {!isFiltering && SKILLS.length > initialLimit && (
@@ -561,7 +616,7 @@ export function TechStackSection() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#E5E0D8] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-[#E5E0D8] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
             >
               <span>
                 {showAll

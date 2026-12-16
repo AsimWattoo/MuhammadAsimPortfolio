@@ -47,7 +47,7 @@ export function Navbar() {
 
   return (
     <header className="fixed top-3 left-3 right-3 z-[70] mx-auto max-w-6xl sm:top-4 sm:left-4 sm:right-4">
-      <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/88 shadow-sm backdrop-blur-md">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF]/88 shadow-sm backdrop-blur-md lg:rounded-full">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <a
             href="#intro"
@@ -75,7 +75,7 @@ export function Navbar() {
                 <a
                   key={chapter.id}
                   href={chapter.href}
-                  className={`cursor-pointer rounded-xl px-3 py-2 text-xs font-medium transition-colors duration-200 ${
+                  className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 ${
                     isActive
                       ? "bg-[#E7F0ED] text-[#1E4D40]"
                       : "text-[#52525B] hover:bg-[#F2EFE9] hover:text-[#18181B]"
@@ -95,14 +95,14 @@ export function Navbar() {
               href="/Muhammad-Asim-AI-Engineer-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-3.5 py-2 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+              className="hidden sm:inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E5E0D8] bg-[#FAF8F5] px-4 py-2 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
             >
               <FileText className="h-3.5 w-3.5" />
               Resume
             </a>
             <a
               href="#contact"
-              className="hidden sm:inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#1E4D40] px-4 py-2 text-xs font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
+              className="hidden sm:inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#1E4D40] px-4 py-2 text-xs font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
             >
               Get in Touch
               <ArrowRight className="h-3.5 w-3.5" />

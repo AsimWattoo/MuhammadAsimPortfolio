@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Briefcase, GraduationCap, ArrowRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { SectionCurve } from "@/components/SectionCurve";
 
 const EXPERIENCES = [
   {
@@ -58,6 +59,8 @@ const EXPERIENCES = [
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const timelineWrapRef = useRef<HTMLDivElement>(null);
+  const timelineLineRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -76,20 +79,23 @@ export function ExperienceSection() {
           },
         });
 
-        gsap.fromTo(
-          ".exp-timeline-line",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".exp-timeline-wrap",
-              start: "top 75%",
-              end: "bottom 65%",
-              scrub: 0.5,
-            },
-          }
-        );
+        if (timelineWrapRef.current && timelineLineRef.current) {
+          gsap.fromTo(
+            timelineLineRef.current,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: timelineWrapRef.current,
+                start: "top 70%",
+                end: "bottom 55%",
+                scrub: 0.25,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
       });
     },
     { scope: sectionRef }
@@ -100,15 +106,16 @@ export function ExperienceSection() {
       id="experience"
       ref={sectionRef}
       data-parallax-section
-      className="relative z-20 border-b border-[#E5E0D8] bg-[#F2EFE9] py-14 shadow-[0_-18px_45px_rgba(24,24,27,0.05)] sm:py-20 lg:py-28"
+      className="relative z-20 bg-[#F2EFE9] pt-14 pb-24 sm:pt-20 sm:pb-32 lg:pt-28 lg:pb-40"
     >
+      <SectionCurve fill="#F2EFE9" variant="left-sweep" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
               02 — Experience &amp; Education
             </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#18181B] sm:text-4xl">
               Where I&apos;ve Built &amp; Shipped
             </h2>
           </div>
@@ -120,17 +127,24 @@ export function ExperienceSection() {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Timeline with Self-Drawing Progress Line */}
-          <div className="exp-timeline-wrap relative space-y-5 pl-7 sm:pl-9 lg:col-span-8">
+          <div
+            ref={timelineWrapRef}
+            className="exp-timeline-wrap relative space-y-5 pl-7 sm:pl-9 lg:col-span-8"
+          >
             <div
               aria-hidden="true"
               className="absolute top-[38px] bottom-3 left-[10px] w-[2px] -translate-x-1/2 bg-[#E5E0D8] sm:left-[12px]"
             >
-              <div className="exp-timeline-line h-full w-full origin-top bg-[#1E4D40]" />
+              <div
+                ref={timelineLineRef}
+                className="h-full w-full origin-top bg-[#1E4D40] will-change-transform"
+                style={{ transform: "scaleY(0)" }}
+              />
             </div>
             {EXPERIENCES.map((exp) => (
               <article
                 key={`${exp.company}-${exp.role}`}
-                className="exp-reveal relative rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 sm:p-8 transition-colors duration-200 hover:border-[#1E4D40]/40"
+                className="exp-reveal relative rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 sm:p-8 transition-colors duration-200 hover:border-[#1E4D40]/40"
               >
                 <span
                   aria-hidden="true"
@@ -174,7 +188,7 @@ export function ExperienceSection() {
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg bg-[#FAF8F5] border border-[#E5E0D8] px-2.5 py-1 font-mono-tech text-[11px] text-[#52525B]"
+                      className="rounded-full bg-[#FAF8F5] border border-[#E5E0D8] px-3 py-1 font-mono-tech text-[11px] text-[#52525B]"
                     >
                       {tech}
                     </span>
@@ -186,7 +200,7 @@ export function ExperienceSection() {
 
           {/* Education & Leadership Sidebar */}
           <div className="space-y-5 lg:col-span-4">
-            <div className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
+            <div className="exp-reveal rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
               <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F0ED] text-[#1E4D40]">
                   <GraduationCap className="h-5 w-5" />
@@ -206,7 +220,7 @@ export function ExperienceSection() {
               </p>
             </div>
 
-            <div className="exp-reveal rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
+            <div className="exp-reveal rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF] p-6">
               <p className="font-mono-tech text-xs uppercase tracking-wider text-[#1E4D40]">
                 Engineering Leadership
               </p>

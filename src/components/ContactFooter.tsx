@@ -11,6 +11,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { SectionCurve } from "@/components/SectionCurve";
 
 interface ContactFooterProps {
   whatsappNumber: string;
@@ -96,10 +97,11 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
       id="contact"
       ref={footerRef}
       data-parallax-section
-      className="relative z-[60] overflow-hidden bg-[#FAF8F5] pt-16 pb-10 shadow-[0_-18px_45px_rgba(24,24,27,0.06)] sm:pt-24 sm:pb-12 lg:pt-32"
+      className="relative z-[60] bg-[#FAF8F5] pt-16 pb-10 sm:pt-24 sm:pb-12 lg:pt-32"
     >
+      <SectionCurve fill="#FAF8F5" variant="left-sweep" />
       {/* Parallax Background Image */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <Image
           src="/assets/images/footer-atmosphere.jpg"
           alt=""
@@ -111,13 +113,13 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="footer-reveal-card rounded-3xl border border-[#E5E0D8] bg-[#FFFFFF]/92 p-6 shadow-sm backdrop-blur-md sm:p-12 lg:p-14">
+        <div className="footer-reveal-card rounded-[2.25rem] border border-[#E5E0D8] bg-[#FFFFFF]/92 p-6 shadow-sm backdrop-blur-md sm:p-12 lg:p-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#1E4D40]">
                 05 — Next Steps
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#18181B] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#18181B] sm:text-4xl">
                 Let&apos;s talk about your AI engineering team.
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base">
@@ -131,7 +133,7 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                 <a
                   href="mailto:asimwattoo6@gmail.com"
-                  className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1E4D40] px-5 py-3.5 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
+                  className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1E4D40] px-5 py-3.5 text-sm font-medium text-[#FAF8F5] transition-colors duration-200 hover:bg-[#163B31]"
                 >
                   <Mail className="h-4 w-4" />
                   asimwattoo6@gmail.com
@@ -141,7 +143,7 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-4 py-3 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#E5E0D8] bg-[#FAF8F5] px-4 py-3 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
                   aria-label="Copy email address"
                 >
                   {copied ? (
@@ -203,7 +205,7 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
               href="https://www.linkedin.com/in/muhammad-asim-wattoo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FFFFFF]/90 text-[#52525B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E0D8] bg-[#FFFFFF]/90 text-[#52525B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
               aria-label="LinkedIn Profile"
             >
               <svg
@@ -218,7 +220,7 @@ export function ContactFooter({ whatsappNumber }: ContactFooterProps) {
               href="https://github.com/AsimWattoo"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FFFFFF]/90 text-[#52525B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E0D8] bg-[#FFFFFF]/90 text-[#52525B] transition-colors duration-200 hover:border-[#1E4D40] hover:text-[#1E4D40]"
               aria-label="GitHub Profile"
             >
               <svg
